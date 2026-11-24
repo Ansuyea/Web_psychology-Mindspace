@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — MindSpace</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <nav class="nav">
+    <div class="container">
+      <a href="dashboard.html" class="brand">Mind<span>Space</span></a>
+      <div class="nav-links" id="navLinks">
+        <a href="mood.html">Mood Tracking</a>
+        <a href="reservation.html">Reservasi</a>
+        <a href="articles.html">Artikel</a>
+        <a href="quiz.html">Layanan Tes</a>
+      </div>
+      <div class="nav-cta">
+        <a href="profile.html" class="btn ghost sm" id="profileBtn">Profil</a>
+        <button class="btn primary sm" id="logoutBtn">Keluar</button>
+      </div>
+      <button class="menu-btn" id="menuBtn" aria-label="Menu">&#9776;</button>
+    </div>
+  </nav>
+
+  <section class="section">
+    <div class="container">
+      <h2>Halo, <span id="userName">...</span></h2>
+      <p class="sub">Selamat datang kembali di ruang amanmu.</p>
+
+      <!-- Ringkasan -->
+      <div id="ringkasan" class="ring-grid"></div>
+
+      <!-- Menu Layanan (5 menu utama) -->
+      <h3 class="menu-title">Layanan</h3>
+      <div class="grid grid-3">
+        <a class="tile" href="mood.html">
+          <div class="tile-ico">&#128512;</div>
+          <h4>Mood Tracking</h4>
+          <p>Catat suasana hati harianmu dan lihat riwayatnya.</p>
+        </a>
+        <a class="tile" href="reservation.html">
+          <div class="tile-ico">&#128203;</div>
+          <h4>Reservasi</h4>
+          <p>Buat janji konsultasi dengan psikolog (perlu skrining awal).</p>
+        </a>
+        <a class="tile" href="profile.html">
+          <div class="tile-ico">&#128100;</div>
+          <h4>Profil</h4>
+          <p>Kelola profil dan lihat riwayat mood, skrining, dan reservasi.</p>
+        </a>
+        <a class="tile" href="articles.html">
+          <div class="tile-ico">&#128214;</div>
+          <h4>Artikel</h4>
+          <p>Baca artikel edukasi kesehatan mental.</p>
+        </a>
+        <a class="tile" href="quiz.html">
+          <div class="tile-ico">&#129513;</div>
+          <h4>Layanan Tes</h4>
+          <p>Tes MBTI, tes kecerdasan, dan tes tingkat stres (dalam pengembangan).</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 MindSpace.</p>
+      <div class="footer-links">
+        <a href="articles.html">Artikel</a>
+        <a href="reservation.html">Reservasi</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/guard.js"></script>
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>

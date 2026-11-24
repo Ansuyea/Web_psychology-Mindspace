@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Psikolog — MindSpace</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/profile.css">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <nav class="nav">
+    <div class="container">
+      <a href="psychologist-dashboard.html" class="brand">Mind<span>Space</span></a>
+      <div class="nav-links" id="navLinks">
+        <a href="articles.html">Artikel</a>
+      </div>
+      <div class="nav-cta">
+        <button class="btn primary sm" id="logoutBtn">Keluar</button>
+      </div>
+      <button class="menu-btn" id="menuBtn" aria-label="Menu">&#9776;</button>
+    </div>
+  </nav>
+
+  <section class="section">
+    <div class="container">
+      <h2>Dashboard Psikolog</h2>
+      <p class="sub">Halo, <span id="psyName">...</span></p>
+
+      <div class="profile-card">
+        <h3>Reservasi yang Ditugaskan</h3>
+        <div id="psyReservations"><p class="sub">Memuat...</p></div>
+      </div>
+    </div>
+  </section>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/guard.js"></script>
+  <script src="../js/psychologist-dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Layanan Tes — MindSpace</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/profile.css">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <nav class="nav">
+    <div class="container">
+      <a href="dashboard.html" class="brand">Mind<span>Space</span></a>
+      <div class="nav-links" id="navLinks">
+        <a href="mood.html">Mood Tracking</a>
+        <a href="reservation.html">Reservasi</a>
+        <a href="articles.html">Artikel</a>
+        <a href="quiz.html">Layanan Tes</a>
+      </div>
+      <div class="nav-cta">
+        <a href="profile.html" class="btn ghost sm">Profil</a>
+        <button class="btn primary sm" id="logoutBtn">Keluar</button>
+      </div>
+      <button class="menu-btn" id="menuBtn" aria-label="Menu">&#9776;</button>
+    </div>
+  </nav>
+
+  <section class="section">
+    <div class="container">
+      <h2>Layanan Tes</h2>
+      <p class="sub">Beragam tes akan tersedia di sini. Fitur masih dalam pengembangan.</p>
+
+      <div class="grid grid-3">
+        <div class="tile">
+          <div class="tile-ico">&#128212;</div>
+          <h4>Tes MBTI</h4>
+          <p>Kenali tipe kepribadianmu. Dalam pengembangan.</p>
+        </div>
+        <div class="tile">
+          <div class="tile-ico">&#129504;</div>
+          <h4>Tes Kecerdasan</h4>
+          <p>Ukur potensi kecerdasanmu. Dalam pengembangan.</p>
+        </div>
+        <div class="tile">
+          <div class="tile-ico">&#128200;</div>
+          <h4>Tes Tingkat Stres</h4>
+          <p>Pahami tingkat stres yang kamu alami. Dalam pengembangan.</p>
+        </div>
+      </div>
+
+      <div class="profile-card" style="margin-top:24px">
+        <h3>Segera Hadir</h3>
+        <p class="sub">Sistem pengerjaan dan perhitungan tes sedang disiapkan. Terima kasih atas kesabaranmu.</p>
+        <a href="dashboard.html" class="btn primary" style="margin-top:12px">Kembali ke Dashboard</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 MindSpace.</p>
+      <div class="footer-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="articles.html">Artikel</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/guard.js"></script>
+  <script src="../js/quiz.js"></script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Artikel — MindSpace</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-mood" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"></circle>
+      <path d="M8 14c1 1.5 2.5 2.2 4 2.2s3-.7 4-2.2M9 9.5h.01M15 9.5h.01"></path>
+    </symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24">
+      <rect x="4" y="5" width="16" height="15" rx="3"></rect>
+      <path d="M8 3v4M16 3v4M4 10h16"></path>
+    </symbol>
+    <symbol id="i-user" viewBox="0 0 24 24">
+      <circle cx="12" cy="8" r="4"></circle>
+      <path d="M4 20c1-4 4-6 8-6s7 2 8 6"></path>
+    </symbol>
+    <symbol id="i-article" viewBox="0 0 24 24">
+      <path d="M6 4h9l3 3v13H6z"></path>
+      <path d="M9 11h6M9 15h6"></path>
+    </symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24">
+      <path d="M9 4h6v5l4 9a2 2 0 0 1-2 3H7a2 2 0 0 1-2-3l4-9z"></path>
+    </symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24">
+      <path d="M10 4H6v16h4M14 8l4 4-4 4M18 12H9"></path>
+    </symbol>
+  </svg>
+
+  <div class="app-shell">
+
+    <aside class="side">
+      <a href="index.html" class="logo">Mind<br>Space</a>
+      <nav class="side-nav">
+        <a href="mood-tracking.html" class="ni">
+          <svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-mood"/></svg><span>Mood Tracking</span>
+        </a>
+        <a href="reservasi.html" class="ni">
+          <svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-calendar"/></svg><span>Reservasi</span>
+        </a>
+        <a href="profile.html" class="ni">
+          <svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-user"/></svg><span>Profile</span>
+        </a>
+        <a href="artikel.html" class="ni on">
+          <svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-article"/></svg><span>Artikel</span>
+        </a>
+        <a href="layanan-tes.html" class="ni">
+          <svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-flask"/></svg><span>Layanan Tes</span>
+        </a>
+      </nav>
+      <a href="index.html" class="ni out">
+        <svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-logout"/></svg><span>Logout</span>
+      </a>
+    </aside>
+
+    <main class="main">
+      <div>
+        <span class="chip">Artikel</span>
+        <h1 class="h mt-16">Explore &amp; Discover</h1>
+        <p class="sub mt-8">Bacaan seputar kesehatan mental untuk memahami dirimu lebih baik.</p>
+      </div>
+
+      <div class="articles-grid">
+        <article class="article-card">
+          <a href="#" class="article-card-link">
+            <div class="article-thumb" aria-hidden="true"></div>
+            <div class="article-body">
+              <h3 class="article-title">01. Why Do I Feel Lost Even When Everything Seems Fine?</h3>
+              <p class="article-excerpt">Sometimes, feeling lost isn't about having a bad life. It's about not fully understanding what you need.</p>
+              <div class="article-meta"><span>5 min read &middot; 18 Nov 2026</span></div>
+            </div>
+          </a>
+        </article>
+        <article class="article-card">
+          <a href="#" class="article-card-link">
+            <div class="article-thumb" aria-hidden="true"></div>
+            <div class="article-body">
+              <h3 class="article-title">02. It's Not Laziness, Maybe You're Just Burned Out</h3>
+              <p class="article-excerpt">Understanding the difference between losing motivation, feeling exhausted, and experiencing academic burnout.</p>
+              <div class="article-meta"><span>5 min read &middot; 18 Nov 2026</span></div>
+            </div>
+          </a>
+        </article>
+        <article class="article-card">
+          <a href="#" class="article-card-link">
+            <div class="article-thumb" aria-hidden="true"></div>
+            <div class="article-body">
+              <h3 class="article-title">03. You Don't Have to Have It All Figured Out</h3>
+              <p class="article-excerpt">A gentle reminder that growing takes time, and it's okay to take life one step at a time.</p>
+              <div class="article-meta"><span>5 min read &middot; 18 Nov 2026</span></div>
+            </div>
+          </a>
+        </article>
+        <article class="article-card">
+          <a href="#" class="article-card-link">
+            <div class="article-thumb" aria-hidden="true"></div>
+            <div class="article-body">
+              <h3 class="article-title">04. Cara Sederhana Mengelola Kecemasan</h3>
+              <p class="article-excerpt">Langkah kecil yang bisa kamu coba saat perasaan cemas datang.</p>
+              <div class="article-meta"><span>4 min read &middot; 15 Nov 2026</span></div>
+            </div>
+          </a>
+        </article>
+        <article class="article-card">
+          <a href="#" class="article-card-link">
+            <div class="article-thumb" aria-hidden="true"></div>
+            <div class="article-body">
+              <h3 class="article-title">05. Pentingnya Tidur untuk Kesehatan Mental</h3>
+              <p class="article-excerpt">Hubungan antara kualitas tidur dan suasana hati harianmu.</p>
+              <div class="article-meta"><span>6 min read &middot; 12 Nov 2026</span></div>
+            </div>
+          </a>
+        </article>
+        <article class="article-card">
+          <a href="#" class="article-card-link">
+            <div class="article-thumb" aria-hidden="true"></div>
+            <div class="article-body">
+              <h3 class="article-title">06. Membangun Rutinitas yang Menenangkan</h3>
+              <p class="article-excerpt">Ide rutinitas pagi dan malam yang ramah untuk dirimu.</p>
+              <div class="article-meta"><span>5 min read &middot; 10 Nov 2026</span></div>
+            </div>
+          </a>
+        </article>
+      </div>
+    </main>
+
+  </div>
+</body>
+</html>

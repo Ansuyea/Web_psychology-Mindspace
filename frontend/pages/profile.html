@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil — MindSpace</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/profile.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <nav class="nav">
+    <div class="container">
+      <a href="dashboard.html" class="brand">Mind<span>Space</span></a>
+      <div class="nav-links" id="navLinks">
+        <a href="mood.html">Mood Tracking</a>
+        <a href="reservation.html">Reservasi</a>
+        <a href="articles.html">Artikel</a>
+        <a href="quiz.html">Layanan Tes</a>
+      </div>
+      <div class="nav-cta">
+        <a href="profile.html" class="btn ghost sm">Profil</a>
+        <button class="btn primary sm" id="logoutBtn">Keluar</button>
+      </div>
+      <button class="menu-btn" id="menuBtn" aria-label="Menu">&#9776;</button>
+    </div>
+  </nav>
+
+  <section class="section">
+    <div class="container">
+      <h2>Profil Saya</h2>
+      <p class="sub">Data diri dan riwayat Anda.</p>
+
+      <div class="profile-card">
+        <h3>Data Diri</h3>
+        <div id="profileInfo">
+          <div class="p-row"><span>Nama</span><strong id="pfName">...</strong></div>
+          <div class="p-row"><span>Email</span><strong id="pfEmail">...</strong></div>
+          <div class="p-row"><span>Role</span><strong id="pfRole">...</strong></div>
+          <p class="sub" id="pfSuccess" style="margin-top:12px;color:var(--yellow)"></p>
+          <button class="btn ghost sm" id="editBtn" style="margin-top:14px">Edit Profil</button>
+        </div>
+
+        <form id="editForm" style="display:none">
+          <div class="inp">
+            <label for="editName">Nama</label>
+            <input type="text" id="editName" class="free-text" placeholder="Nama lengkap">
+          </div>
+          <div class="inp">
+            <label for="editEmail">Email</label>
+            <input type="email" id="editEmail" class="free-text" disabled style="opacity:.6">
+          </div>
+          <div class="inp">
+            <label for="editCurrentPass">Password saat ini (diperlukan jika ganti password)</label>
+            <input type="password" id="editCurrentPass" class="free-text" placeholder="••••••••">
+          </div>
+          <div class="inp">
+            <label for="editNewPass">Password baru (opsional, min 8 karakter)</label>
+            <input type="password" id="editNewPass" class="free-text" placeholder="••••••••">
+          </div>
+          <p class="err" id="editErr" style="display:block"></p>
+          <div style="display:flex;gap:12px;margin-top:8px">
+            <button type="submit" class="btn primary sm">Simpan</button>
+            <button type="button" class="btn ghost sm" id="cancelEdit">Batal</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="profile-card">
+        <h3>Riwayat Mood Tracking</h3>
+        <div id="moodHistory"><p class="sub">Memuat...</p></div>
+      </div>
+
+      <div class="profile-card">
+        <h3>Riwayat Skrining</h3>
+        <div id="screenHistory"><p class="sub">Memuat...</p></div>
+      </div>
+
+      <div class="profile-card">
+        <h3>Riwayat Reservasi</h3>
+        <div id="reservationHistory"><p class="sub">Memuat...</p></div>
+      </div>
+
+      <button class="btn ghost" id="logoutBtn2" style="margin-top:24px">Keluar</button>
+    </div>
+  </section>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/guard.js"></script>
+  <script src="../js/profile.js"></script>
+</body>
+</html>

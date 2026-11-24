@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Admin — MindSpace</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <nav class="nav">
+    <div class="container">
+      <a href="admin-dashboard.html" class="brand">Mind<span>Space</span></a>
+      <div class="nav-links" id="navLinks">
+        <a href="articles.html">Artikel</a>
+      </div>
+      <div class="nav-cta">
+        <button class="btn primary sm" id="logoutBtn">Keluar</button>
+      </div>
+      <button class="menu-btn" id="menuBtn" aria-label="Menu">&#9776;</button>
+    </div>
+  </nav>
+
+  <section class="section">
+    <div class="container">
+      <h2>Dashboard Admin</h2>
+      <p class="sub">Statistik dasar MindSpace.</p>
+      <div class="ring-grid" id="adminStats">
+        <p class="sub">Memuat...</p>
+      </div>
+    </div>
+  </section>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/guard.js"></script>
+  <script src="../js/admin-dashboard.js"></script>
+</body>
+</html>

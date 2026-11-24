@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reservasi — MindSpace</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-mood" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"></circle>
+      <path d="M8 14c1 1.5 2.5 2.2 4 2.2s3-.7 4-2.2M9 9.5h.01M15 9.5h.01"></path>
+    </symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24">
+      <rect x="4" y="5" width="16" height="15" rx="3"></rect>
+      <path d="M8 3v4M16 3v4M4 10h16"></path>
+    </symbol>
+    <symbol id="i-user" viewBox="0 0 24 24">
+      <circle cx="12" cy="8" r="4"></circle>
+      <path d="M4 20c1-4 4-6 8-6s7 2 8 6"></path>
+    </symbol>
+    <symbol id="i-article" viewBox="0 0 24 24">
+      <path d="M6 4h9l3 3v13H6z"></path>
+      <path d="M9 11h6M9 15h6"></path>
+    </symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24">
+      <path d="M9 4h6v5l4 9a2 2 0 0 1-2 3H7a2 2 0 0 1-2-3l4-9z"></path>
+    </symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24">
+      <path d="M10 4H6v16h4M14 8l4 4-4 4M18 12H9"></path>
+    </symbol>
+  </svg>
+
+  <div class="app-shell">
+
+    <aside class="side">
+      <a href="index.html" class="logo">Mind<br>Space</a>
+      <nav class="side-nav">
+        <a href="mood-tracking.html" class="ni">
+          <svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-mood"/></svg><span>Mood Tracking</span>
+        </a>
+        <a href="reservasi.html" class="ni on">
+          <svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-calendar"/></svg><span>Reservasi</span>
+        </a>
+        <a href="profile.html" class="ni">
+          <svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-user"/></svg><span>Profile</span>
+        </a>
+        <a href="artikel.html" class="ni">
+          <svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-article"/></svg><span>Artikel</span>
+        </a>
+        <a href="layanan-tes.html" class="ni">
+          <svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-flask"/></svg><span>Layanan Tes</span>
+        </a>
+      </nav>
+      <a href="index.html" class="ni out">
+        <svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-logout"/></svg><span>Logout</span>
+      </a>
+    </aside>
+
+    <main class="main">
+      <div>
+        <span class="chip">Reservasi</span>
+        <h1 class="h mt-16">Mulai dengan tes skrining awal</h1>
+        <p class="sub mt-8">Jawab beberapa pertanyaan singkat sebelum memilih psikolog.</p>
+      </div>
+
+      <div class="progress">
+        <span class="done"></span>
+        <span></span>
+      </div>
+      <p class="lbl">Langkah 1 dari 2 &middot; Skrining</p>
+
+      <div class="card">
+        <p class="q">1. Dalam 2 minggu terakhir, seberapa sering kamu merasa cemas?</p>
+        <div class="options" role="radiogroup" aria-label="Pertanyaan 1">
+          <label class="option-label"><input type="radio" name="q1" class="option-input"><span class="pill">Tidak pernah</span></label>
+          <label class="option-label"><input type="radio" name="q1" class="option-input" checked><span class="pill">Kadang</span></label>
+          <label class="option-label"><input type="radio" name="q1" class="option-input"><span class="pill">Sering</span></label>
+          <label class="option-label"><input type="radio" name="q1" class="option-input"><span class="pill">Hampir setiap hari</span></label>
+        </div>
+      </div>
+
+      <div class="card">
+        <p class="q">2. Seberapa sering kamu sulit tidur atau tidur berlebihan?</p>
+        <div class="options" role="radiogroup" aria-label="Pertanyaan 2">
+          <label class="option-label"><input type="radio" name="q2" class="option-input"><span class="pill">Tidak pernah</span></label>
+          <label class="option-label"><input type="radio" name="q2" class="option-input"><span class="pill">Kadang</span></label>
+          <label class="option-label"><input type="radio" name="q2" class="option-input" checked><span class="pill">Sering</span></label>
+          <label class="option-label"><input type="radio" name="q2" class="option-input"><span class="pill">Hampir setiap hari</span></label>
+        </div>
+      </div>
+
+      <div class="card">
+        <p class="q">3. Seberapa sering kamu kehilangan minat pada hal yang biasa kamu sukai?</p>
+        <div class="options" role="radiogroup" aria-label="Pertanyaan 3">
+          <label class="option-label"><input type="radio" name="q3" class="option-input"><span class="pill">Tidak pernah</span></label>
+          <label class="option-label"><input type="radio" name="q3" class="option-input"><span class="pill">Kadang</span></label>
+          <label class="option-label"><input type="radio" name="q3" class="option-input"><span class="pill">Sering</span></label>
+          <label class="option-label"><input type="radio" name="q3" class="option-input" checked><span class="pill">Hampir setiap hari</span></label>
+        </div>
+      </div>
+
+      <div><a href="reservasi.html#pilih-psikolog" class="btn btn-primary">Lanjut pilih psikolog</a></div>
+
+      <div class="mt-24" id="pilih-psikolog">
+        <p class="lbl">Langkah 2 dari 2</p>
+        <h2 class="h h-md">Pilih psikolog</h2>
+      </div>
+
+      <div class="card card-row">
+        <div class="ic ic-lg"><svg class="icon" width="28" height="28" aria-hidden="true"><use href="#i-user"/></svg></div>
+        <div class="psy-info">
+          <h3 class="psy-name">[NAMA PSIKOLOG]</h3>
+          <p class="sub sub-sm">Spesialisasi: kecemasan dan stres</p>
+        </div>
+        <a href="#" class="btn btn-secondary">Pilih</a>
+      </div>
+
+      <div class="card card-row">
+        <div class="ic ic-lg"><svg class="icon" width="28" height="28" aria-hidden="true"><use href="#i-user"/></svg></div>
+        <div class="psy-info">
+          <h3 class="psy-name">[NAMA PSIKOLOG]</h3>
+          <p class="sub sub-sm">Spesialisasi: remaja dan dewasa muda</p>
+        </div>
+        <a href="#" class="btn btn-secondary">Pilih</a>
+      </div>
+
+      <div class="card card-row">
+        <div class="ic ic-lg"><svg class="icon" width="28" height="28" aria-hidden="true"><use href="#i-user"/></svg></div>
+        <div class="psy-info">
+          <h3 class="psy-name">[NAMA PSIKOLOG]</h3>
+          <p class="sub sub-sm">Spesialisasi: hubungan dan keluarga</p>
+        </div>
+        <a href="#" class="btn btn-secondary">Pilih</a>
+      </div>
+    </main>
+
+  </div>
+</body>
+</html>

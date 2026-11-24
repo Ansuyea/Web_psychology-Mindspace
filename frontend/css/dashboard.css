@@ -1,0 +1,52 @@
+.mood-card{
+  margin:10px 0 40px;
+  padding:28px 30px;
+  border-radius:28px;
+  background:rgba(255,255,255,.1);
+  border:1.5px solid rgba(247,241,178,.3);
+}
+.mood small{color:var(--yellow);letter-spacing:.12em;font-size:12px;font-weight:600}
+.mood h3{font-size:24px;margin:8px 0 20px;color:var(--text)}
+
+.moods{display:flex;gap:14px;flex-wrap:wrap}
+.moods button{
+  width:64px;height:64px;border-radius:50%;
+  background:rgba(255,255,255,.12);border:1.5px solid rgba(247,241,178,.3);
+  font-size:30px;cursor:pointer;transition:.15s;display:grid;place-items:center;
+}
+.moods button:hover{background:rgba(255,255,255,.2);transform:translateY(-3px)}
+.moods button.sel{background:var(--yellow);box-shadow:0 0 0 3px rgba(247,241,178,.4)}
+
+.ring-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:34px}
+.mini-card{
+  padding:22px 24px;border-radius:20px;
+  background:rgba(255,255,255,.1);border:1.5px solid rgba(247,241,178,.28);
+}
+.mini-card h4{font-size:16px;color:var(--yellow);margin-bottom:10px}
+.mini-card p{font-size:14px;color:var(--text)}
+.mini-card .sub{font-size:13px}
+.mini-date{display:block;margin-top:8px;color:var(--muted);font-size:12px}
+.res-line{margin-bottom:8px}
+.res-line .status{font-size:11px;margin-left:4px}
+@media(max-width:700px){.ring-grid{grid-template-columns:1fr}}
+
+.menu-title{font-size:22px;margin:8px 0 18px;color:var(--yellow)}
+
+.tile{
+  display:block;padding:26px;border-radius:24px;
+  background:rgba(255,255,255,.1);border:1.5px solid rgba(247,241,178,.28);
+  transition:.18s;text-decoration:none;color:var(--text);
+}
+.tile:hover{background:rgba(255,255,255,.18);transform:translateY(-3px);text-decoration:none}
+.tile-ico{font-size:32px;margin-bottom:12px}
+.tile h4{font-size:18px;margin-bottom:6px;color:var(--yellow)}
+.tile p{color:var(--muted);font-size:14px}
+
+.mood .free-text{
+  width:100%;margin-top:16px;padding:12px 18px;border-radius:14px;
+  background:rgba(255,255,255,.1);border:1.5px solid rgba(247,241,178,.3);
+  color:var(--text);font-family:inherit;font-size:14px;outline:none;transition:.15s;
+}
+.mood .free-text:focus{border-color:var(--yellow);background:rgba(255,255,255,.16)}
+.mood .free-text::placeholder{color:rgba(247,241,178,.5)}
+.mood-emoji{font-size:20px;margin-right:6px}
