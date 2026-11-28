@@ -104,7 +104,6 @@ mindspace/
    ```powershell
    cd backend
    npm install
-   cp .env.example .env    # isi SMTP bila perlu email aktif
    npm run dev             # http://localhost:5000
    ```
    Cek: `GET http://localhost:5000/api/health` → `{"status":"ok","database":"terhubung"}`.
@@ -163,8 +162,4 @@ mindspace/
 - Query pakai parameterized statement (`mysql2`) untuk mencegah SQL injection.
 - Detail jawaban asesmen **tidak** dikirim via email; hanya nama psikolog, tanggal, jam, status reservasi.
 - Ringkasan asesmen hanya bisa dilihat psikolog yang menerima reservasi dari user tersebut.
-- Rahasia disimpan di `.env` (JWT_SECRET, DB password, SMTP) — `.env` sudah di `.gitignore`, **jangan commit ke GitHub**.
 
-## Dokumentasi
-
-Lihat `Docs/` untuk brief & roadmap, user stories, user flow, ERD, dan progres per fase (`Docs/fase-progres.md`).
