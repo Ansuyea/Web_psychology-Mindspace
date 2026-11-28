@@ -39,7 +39,7 @@ RBAC wajib: **backend memvalidasi hak akses di setiap endpoint**, bukan sekadar 
 
 ### 2.2 Psikolog
 - Login area psikolog; lihat reservasi yang ditugaskan.
-- Lihat ringkasan asesmen klien **hanya jika user memberi persetujuan**.
+- Lihat ringkasan asesmen / skrining klien.
 - Lihat jadwal konsultasi; perbarui status konsultasi sesuai hak akses.
 
 ### 2.3 Admin
@@ -70,7 +70,7 @@ Registrasi (nama, email, password); validasi frontend+backend; email unik; passw
 (gambar landing page yang di inginkan ada di folder Preview design, tombolnya itu diubah menjadi tombol login and  sign up)
 
 ### 3.3 Asesmen Awal (bukan diagnosis)
-Alur: buka menu → penjelasan tujuan/batasan/privasi/persetujuan → isi pertanyaan (tinjauan profesional) → sebagian opsional → pilihan "Belum tahu"/"Tidak yakin"/lewat → simpan jawaban & status → tampilkan ringkasan netral → (dengan izin) ditampilkan ke psikolog.
+Alur: buka menu → penjelasan tujuan/batasan/privasi → isi pertanyaan (tinjauan profesional) → sebagian opsional → pilihan "Belum tahu"/"Tidak yakin"/lewat → simpan jawaban & status → tampilkan ringkasan netral → ringkasan dapat dilihat psikolog yang menerima reservasi dari user.
 
 Kategori pemicu (contoh): Akademik/pekerjaan; Hubungan; Keluarga; Pertemanan/sosial; Kondisi pribadi/perubahan hidup; Lainnya; Belum tahu/tidak yakin; Memilih tidak menjawab.
 *(Daftar/kategori/redaksi/interpretasi/instrumen final harus ditinjau profesional.)*
@@ -100,7 +100,7 @@ Daftar, kategori, detail, pencarian sederhana, artikel terbaru; CRUD admin; cant
 
 ### 3.7 Dashboard
 - **User:** ringkasan profil; riwayat asesmen; ringkasan asesmen; rekomendasi/daftar psikolog; reservasi mendatang & riwayat.
-- **Psikolog:** jadwal; daftar reservasi ditugaskan; ringkasan asesmen klien yang diizinkan; pembaruan status konsultasi.
+- **Psikolog:** jadwal; daftar reservasi ditugaskan; ringkasan asesmen klien yang melakukan reservasi dengan dirinya; pembaruan status konsultasi.
 - **Admin:** statistik dasar; manajemen user/psikolog, area layanan, jadwal/reservasi, asesmen, artikel.
 
 ### 3.8 Mood Tracking (Jurnal Suasana Hati)
@@ -180,7 +180,7 @@ Catatan desain:
 - PK/FK sesuai; `UNIQUE` email; `created_at`/`updated_at` pada tabel relevan.
 - Relasi psikolog–area layanan = many-to-many.
 - Jawaban opsional dukung status: `answered/skipped/unsure/prefer_not_to_say`; kosong ≠ skor nol otomatis.
-- Simpan data asesmen seminimal mungkin; pertimbangkan persetujuan & retensi/penghapusan data sensitif.
+- Simpan data asesmen seminimal mungkin; pertimbangkan retensi/penghapusan data sensitif.
 - `mood_logs`: `user_id` **wajib (NOT NULL, FK ke `users`)** karena mood terhubung ke akun, `mood_value` (1–5), `note` opsional, `logged_at` (1 per hari per user), `created_at`.
 
 ---
@@ -225,7 +225,7 @@ Bahasa Indonesia jelas & ramah pemula; jelaskan istilah teknis saat pertama munc
 Satu modul/tujuan kecil dalam satu waktu; jangan bangun seluruh website sekaligus; jangan ubah file tak berkaitan; periksa struktur/kode yang ada sebelum edit; pertahankan pola penamaan & arsitektur; jangan hapus/timpa pekerjaan user tanpa persetujuan; jangan buat fitur tambahan yang belum diminta; jangan mengarang hasil pengujian; gunakan data dummy (bukan data pribadi nyata); jangan taruh password/API key/kredensial di source code/repo.
 
 ### 8.4 Keamanan & Privasi
-Password wajib di-hash; validasi input frontend+backend; parameterized query/prepared statements; lindungi endpoint dengan auth & otorisasi; least privilege; jangan tampilkan data asesmen ke pihak tak berwenang; minta persetujuan eksplisit sebelum ringkasan asesmen dibagikan ke psikolog; jangan kirim jawaban/detail sensitif asesmen via email; simpan rahasia di environment variables; jangan klaim diagnosis otomatis; sediakan jalur bantuan yang sesuai (mekanisme ditinjau profesional) jika instrumen profesional mengidentifikasi kebutuhan penanganan segera.
+Password wajib di-hash; validasi input frontend+backend; parameterized query/prepared statements; lindungi endpoint dengan auth & otorisasi; least privilege; jangan tampilkan data asesmen ke pihak tak berwenang; jangan kirim jawaban/detail sensitif asesmen via email; simpan rahasia di environment variables; jangan klaim diagnosis otomatis; sediakan jalur bantuan yang sesuai (mekanisme ditinjau profesional) jika instrumen profesional mengidentifikasi kebutuhan penanganan segera.
 
 ### 8.5 Format Respons Agent (urutan tiap tugas)
 **A. Tujuan** (dibuat apa & mengapa) → **B. Materi Pembelajaran** (konsep, istilah, contoh) → **C. Alur Sistem** (alur user, request/response, penyimpanan/pengambilan data) → **D. Rencana Implementasi** (file, langkah, dependensi) → **E. Konfirmasi** (minta persetujuan sebelum ubah kode) → **F. Implementasi** (setelah disetujui, tampilkan perubahan terstruktur) → **G. Pengujian & Evaluasi** (cara jalankan, skenario, hasil aktual, potensi error & debugging) → **H. Latihan Pemahaman** (1–2 pertanyaan singkat).
@@ -266,3 +266,19 @@ Fitur dianggap selesai jika: tujuan & alur dijelaskan; implementasi sesuai kebut
 
 **Pegangan utama:** MindSpace adalah project pembelajaran. Keberhasilan bukan hanya website berjalan, tetapi juga kemampuan pemilik project memahami & menjelaskan kode yang dibangun.
 
+
+
+Tombol "Catat mood" terpotong di sisi kanan (teks dan tepi tombol
+tidak terlihat penuh). Perbaiki tombolnya supaya:
+
+1. Lebar tombol menyesuaikan isi teks (width: auto / fit-content),
+   dengan padding horizontal yang cukup (mis. 16–20px).
+2. Teks tidak terpotong: tambahkan white-space: nowrap.
+3. Tidak ada overflow: hidden pada parent yang memotong tombol;
+   kalau ada, ganti ke overflow: visible atau beri ruang ekstra.
+4. Tombol tetap muat di layar sempit (mobile): kalau tidak cukup,
+   biarkan wrap ke baris baru atau gunakan flex-wrap di container-nya.
+5. Jangan ubah warna, font, atau fungsi tombol yang sudah ada.
+
+Setelah diperbaiki, jelaskan singkat apa penyebabnya dan apa yang
+kamu ubah.

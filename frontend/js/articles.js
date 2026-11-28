@@ -15,11 +15,16 @@ async function renderArticles(filter) {
     const data = await apiFetch(`/articles${qs}`);
     const articles = data.articles || [];
     list.innerHTML = articles.length ? articles.map(a => `
-      <div class="art">
-        <h3>${esc(a.title)}</h3>
-        <div class="art-meta">${esc(a.category_name || 'Umum')} &middot; ${esc(a.source_name || 'Sumber eksternal')} &middot; ${esc(fmtDate(a.published_at))}</div>
-        <a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer" class="btn sm ghost" style="margin-top:16px">Baca di ${esc(a.source_name || 'Sumber')}</a>
-      </div>
+      <article class="article-card">
+        <a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer" class="article-card-link">
+          <div class="article-thumb" aria-hidden="true"></div>
+          <div class="article-body">
+            <h3 class="article-title">${esc(a.title)}</h3>
+            <p class="article-excerpt">${esc(a.category_name || 'Umum')} &middot; ${esc(a.source_name || 'Sumber eksternal')} &middot; ${esc(fmtDate(a.published_at))}</p>
+            <div class="article-meta"><span>Baca di ${esc(a.source_name || 'Sumber')}</span></div>
+          </div>
+        </a>
+      </article>
     `).join('') : '<p class="sub">Artikel tidak ditemukan.</p>';
   } catch (err) {
     list.innerHTML = `<p class="sub">Gagal memuat artikel: ${esc(err.message)}</p>`;

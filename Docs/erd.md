@@ -178,7 +178,7 @@ erDiagram
 ## 3. Catatan Privasi & Retensi
 
 - Data asesmen & mood bersifat sensitif; hanya diakses pihak berwenang.
-- Ringkasan asesmen hanya dapat dilihat psikolog **setelah persetujuan eksplisit user**.
+- Ringkasan asesmen hanya dapat dilihat psikolog yang menerima reservasi dari user tersebut.
 - Data asesmen/mood tidak boleh dikirim melalui email.
 - Pertimbangkan retensi/penghapusan data sensitif sesuai kebijakan (ditinjau profesional).
 

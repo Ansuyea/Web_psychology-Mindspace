@@ -104,10 +104,11 @@ Sebagai psikolog, saya ingin melihat reservasi dan jadwal saya.
 - [ ] Detail reservasi bisa dibuka.
 
 ### US-P03 — Melihat Ringkasan Asesmen Klien
-Sebagai psikolog, saya ingin melihat ringkasan asesmen klien **hanya jika diizinkan**.
+Sebagai psikolog, saya ingin melihat ringkasan asesmen klien yang melakukan reservasi dengan saya.
 
-- [ ] Ringkasan hanya tampil setelah user memberi persetujuan eksplisit.
-- [ ] Tanpa izin, data asesmen tidak terlihat.
+- [ ] Dashboard menampilkan ringkasan skrining pasien yang memilih jadwal dengan psikolog tersebut.
+- [ ] Ringkasan hanya tampil untuk pasien yang membuat reservasi dengan psikolog yang sama (bukan psikolog lain).
+- [ ] Hanya ringkasan netral yang tampil (bukan jawaban rinci asesmen).
 
 ### US-P04 — Memperbarui Status Konsultasi
 Sebagai psikolog, saya ingin memperbarui status konsultasi.

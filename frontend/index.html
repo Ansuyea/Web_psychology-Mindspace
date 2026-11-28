@@ -1,78 +1,187 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MindSpace — Ruang aman untuk kesehatan mentalmu</title>
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MindSpace — A Little Space to Understand Yourself</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
 </head>
 <body>
-
-  <!-- Navbar -->
-  <nav class="nav">
-    <div class="container">
-      <a href="index.html" class="brand">Mind<span>Space</span></a>
-      <div class="nav-links" id="navLinks">
-        <a href="pages/articles.html">Artikel</a>
-      </div>
-      <div class="nav-cta">
-        <a href="pages/login.html" class="btn ghost sm">Masuk</a>
-        <a href="pages/register.html" class="btn primary sm">Daftar</a>
-      </div>
-      <button class="menu-btn" id="menuBtn" aria-label="Menu">&#9776;</button>
+  <div class="page-wrapper">
+    <div class="stars-layer" aria-hidden="true">
+      <img src="assets/picture/white-stars.png" alt="" class="star star-1" />
+      <img src="assets/picture/yellow-stars.png" alt="" class="star star-2" />
+      <img src="assets/picture/yellow-stars.png" alt="" class="star star-3" />
+      <img src="assets/picture/white-stars.png" alt="" class="star star-4" />
+      <img src="assets/picture/yellow-stars.png" alt="" class="star star-5" />
+      <img src="assets/picture/white-stars.png" alt="" class="star star-6" />
+      <img src="assets/picture/white-stars.png" alt="" class="star star-7" />
+      <img src="assets/picture/white-stars.png" alt="" class="star star-8" />
     </div>
-  </nav>
 
-  <!-- Hero -->
-  <header class="hero">
-    <div class="container">
-      <h1>Ruang aman untuk kesehatan mentalmu</h1>
-      <p>MindSpace adalah platform layanan informasi kesehatan mental: asesmen awal, konsultasi dengan psikolog, jurnal suasana hati, dan artikel edukasi — privat dan mudah.</p>
-      <div class="btn-wrap">
-        <a href="pages/login.html" class="btn primary">Masuk</a>
-        <a href="pages/register.html" class="btn ghost">Daftar</a>
-      </div>
-    </div>
-  </header>
-
-  <!-- Cara Kerja -->
-  <section class="section" id="cara-kerja">
-    <div class="container">
-      <h2>Cara Kerja</h2>
-      <p class="sub">Langkah sederhana untuk memulai perjalananmu.</p>
-      <div class="grid grid-3">
-        <div class="step">
-          <div class="num">1</div>
-          <h3>Daftar</h3>
-          <p>Buat akun dengan email dan password yang aman.</p>
-        </div>
-        <div class="step">
-          <div class="num">2</div>
-          <h3>Asesmen &amp; Mood</h3>
-          <p>Isi asesmen awal dan catat suasana hati harianmu.</p>
-        </div>
-        <div class="step">
-          <div class="num">3</div>
-          <h3>Konsultasi</h3>
-          <p>Pilih psikolog, buat reservasi, dan mulai konsultasi.</p>
+    <header class="site-header">
+      <div class="header-top">
+        <a href="index.html" class="brand-logo" aria-label="MindSpace Home">
+          <img src="assets/picture/logo.png" alt="MindSpace Logo" />
+        </a>
+        <div class="auth-actions">
+          <a href="pages/login.html" class="btn-login">Log In</a>
+          <a href="pages/register.html" class="btn btn-primary btn-sm">Get Started</a>
         </div>
       </div>
-    </div>
-  </section>
+      <nav class="main-nav" aria-label="Navigasi Utama">
+        <ul class="nav-list">
+          <li><a href="#pick-a-card" class="nav-link">How It Works</a></li>
+          <li><a href="#nebula-companion" class="nav-link">Features</a></li>
+          <li><a href="#explore-discover" class="nav-link">Articles</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+        </ul>
+      </nav>
+    </header>
 
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="container">
-      <p>&copy; 2026 MindSpace. Informasi di situs ini bukan pengganti pemeriksaan profesional.</p>
-      <div class="footer-links">
-        <a href="pages/articles.html">Artikel</a>
-        <a href="pages/psychologists.html">Psikolog</a>
-        <a href="pages/login.html">Masuk</a>
-      </div>
-    </div>
-  </footer>
+    <main>
+      <section class="hero-section">
+        <div class="hero-content">
+          <h1 class="hero-title">Your mind deserves<br />a place that feels safe</h1>
+          <p class="hero-subtitle">A little space to understand yourself.</p>
+          <p class="hero-description">
+            Tidak semua hari terasa sama. Kenali perasaanmu, pahami dirimu,
+            dan temukan ruang aman untuk bercerita bersama MindSpace.
+          </p>
+          <div class="hero-cta">
+            <a href="pages/register.html" class="btn btn-primary btn-lg">Start Here</a>
+            <a href="#explore-discover" class="btn btn-secondary btn-lg">Explore</a>
+          </div>
+        </div>
+      </section>
 
-  <script src="js/main.js"></script>
+      <section id="pick-a-card" class="companion-section">
+        <div class="container">
+          <div class="pick-card-row">
+            <div class="card-deck-wrapper">
+              <input
+                type="checkbox"
+                id="toggle-card-flip"
+                class="card-toggle-input"
+                aria-label="Balik kartu pengingat hari ini"
+              />
+              <label for="toggle-card-flip" class="card-deck" title="Klik untuk membuka kartu pesanmu">
+                <span class="deck-card deck-back-2" aria-hidden="true"></span>
+                <span class="deck-card deck-back-1" aria-hidden="true"></span>
+                <span class="deck-card deck-front">
+                  <span class="card-face card-front-face">
+                    <svg
+                      class="floating-star-symbol"
+                      viewBox="0 0 120 120"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M60 12C63.2 12 65.8 29.5 70.5 38.8C75.2 48.1 93.5 47.2 95.8 50.8C98.1 54.4 83.2 65.6 81.2 75.5C79.2 85.4 88.5 101.8 85.2 104.5C81.9 107.2 67.8 95.8 60 95.8C52.2 95.8 38.1 107.2 34.8 104.5C31.5 101.8 40.8 85.4 38.8 75.5C36.8 65.6 21.9 54.4 24.2 50.8C26.5 47.2 44.8 48.1 49.5 38.8C54.2 29.5 56.8 12 60 12Z"
+                        stroke="#26324d"
+                        stroke-width="2.4"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                    <span class="card-tap-hint">Tap to reveal</span>
+                  </span>
+                  <span class="card-face card-back-face">
+                    <span class="card-quote-tag">Daily Reminder</span>
+                    <p class="card-quote-text">
+                      "Pelan-pelan saja. Kamu tidak harus menyelesaikan semuanya hari ini untuk tetap berarti."
+                    </p>
+                    <span class="card-tap-hint">Tap to close</span>
+                  </span>
+                </span>
+              </label>
+            </div>
+            <div class="pick-card-info">
+              <h2 class="section-heading">Pick A Card!</h2>
+              <p class="section-text">
+                Sometimes, all you need is a little reminder. Pick a card and see what the universe has for you.
+                Take a little moment for yourself. Pick a card and discover a reminder made just for you.
+              </p>
+            </div>
+          </div>
+
+          <div id="nebula-companion" class="nebula-row">
+            <div class="nebula-info">
+              <h2 class="section-heading">Nebula's here!</h2>
+              <p class="section-text">
+                Hi, I'm Nebula! Your little companion here at MindSpace.
+                I'll be with you as you explore your feelings, discover yourself, and find the support you need.
+              </p>
+            </div>
+            <div class="nebula-mascot-box">
+              <div class="nebula-speech-bubble" aria-hidden="true">Hi! Aku Nebula</div>
+              <img src="assets/picture/nebula.png" alt="Maskot Nebula MindSpace" class="nebula-mascot" />
+            </div>
+          </div>
+
+          <hr class="section-divider" />
+        </div>
+      </section>
+
+      <section id="explore-discover" class="articles-section">
+        <div class="container">
+          <div class="articles-header">
+            <h2 class="section-heading">Explore &amp; Discover</h2>
+            <p class="section-text">
+              A little knowledge can make a big difference. Explore our latest articles and
+              discover new ways to understand yourself and your mental well-being.
+            </p>
+          </div>
+          <div class="articles-grid" id="artList">
+            <article class="article-card">
+              <a href="pages/articles.html" class="article-card-link">
+                <div class="article-thumb" aria-hidden="true"></div>
+                <div class="article-body">
+                  <h3 class="article-title">01. Why Do I Feel Lost Even When Everything Seems Fine?</h3>
+                  <p class="article-excerpt">
+                    Sometimes, feeling lost isn't about having a bad life. It's about not fully understanding what you need.
+                  </p>
+                  <div class="article-meta"><span>5 min read &middot; 18 Nov 2026</span></div>
+                </div>
+              </a>
+            </article>
+            <article class="article-card">
+              <a href="pages/articles.html" class="article-card-link">
+                <div class="article-thumb" aria-hidden="true"></div>
+                <div class="article-body">
+                  <h3 class="article-title">02. It's Not Laziness, Maybe You're Just Burned Out</h3>
+                  <p class="article-excerpt">
+                    Understanding the difference between losing motivation, feeling exhausted, and experiencing academic burnout.
+                  </p>
+                  <div class="article-meta"><span>5 min read &middot; 18 Nov 2026</span></div>
+                </div>
+              </a>
+            </article>
+            <article class="article-card">
+              <a href="pages/articles.html" class="article-card-link">
+                <div class="article-thumb" aria-hidden="true"></div>
+                <div class="article-body">
+                  <h3 class="article-title">03. You Don't Have to Have It All Figured Out</h3>
+                  <p class="article-excerpt">
+                    A gentle reminder that growing takes time, and it's okay to take life one step at a time.
+                  </p>
+                  <div class="article-meta"><span>5 min read &middot; 18 Nov 2026</span></div>
+                </div>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
 </body>
 </html>

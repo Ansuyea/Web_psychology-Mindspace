@@ -7,6 +7,7 @@ import assessmentRouter from './routes/assessment.js';
 import psychologistsRouter from './routes/psychologists.js';
 import reservationsRouter from './routes/reservations.js';
 import articlesRouter from './routes/articles.js';
+import moodRouter from './routes/mood.js';
 
 const app = express();
 
@@ -14,6 +15,7 @@ const allowedOrigins = [
   process.env.CLIENT_URL,
   'http://localhost:5173',
   'http://localhost:8080',
+  'http://127.0.0.1:8080',
   'http://localhost:5500',
 ].filter(Boolean);
 
@@ -35,5 +37,6 @@ app.use('/api/assessment', assessmentRouter);
 app.use('/api/psychologists', psychologistsRouter);
 app.use('/api/reservations', reservationsRouter);
 app.use('/api/articles', articlesRouter);
+app.use('/api/mood', moodRouter);
 
 export default app;

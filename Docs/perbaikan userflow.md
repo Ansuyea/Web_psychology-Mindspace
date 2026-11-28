@@ -171,3 +171,15 @@ Prinsip pengerjaan:
 **FIX THE USER FLOW FIRST. REDESIGN THE UI LATER.**
 
 Jangan langsung melakukan perubahan sebelum menyelesaikan audit dan menyampaikan rencana implementasi.
+
+---
+
+# PERBAIKAN
+
+## Perbaikan: Tombol "Catat mood" terpotong
+
+- **Gejala:** tombol "Catat mood" di dashboard terpotong di sisi kanan (teks dan tepi tombol tidak terlihat penuh).
+- **Penyebab:** kelas dasar `.btn` di `frontend/css/style.css` **tidak memiliki `padding`** — padding hanya ada pada `.btn-sm` dan `.btn-lg`. Tombol tanpa ukuran (mis. "Catat mood") tidak punya ruang horizontal, sehingga teks menempel ke tepi dan tampak terpotong.
+- **Perbaikan:** tambah `padding: 12px 20px` pada `.btn` dasar (selaras dengan brief: lebar `fit-content`, `white-space: nowrap`, padding 16–20px). Warna/font/fungsi tidak diubah.
+- **Catatan:** container mood dashboard sudah memakai `flex-wrap: wrap`, sehingga di layar sempit tombol akan wrap ke baris baru (tidak terpotong).
+- **File:** `frontend/css/style.css` (aturan `.btn`).

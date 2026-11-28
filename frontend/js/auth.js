@@ -25,6 +25,11 @@ function okPass(val) {
   return val.length >= 8;
 }
 
+function okPhone(val) {
+  const p = String(val || '').replace(/\D/g, '');
+  return p.length >= 10 && p.length <= 13;
+}
+
 function redirectAfterAuth(user) {
   const role = user && user.role;
   if (role === 'psychologist') {
@@ -76,12 +81,14 @@ document.addEventListener('DOMContentLoaded', () => {
       e.preventDefault();
       const name = document.getElementById('rName').value;
       const email = document.getElementById('rEmail').value;
+      const phone = document.getElementById('rPhone').value;
       const pass = document.getElementById('rPass').value;
       const pass2 = document.getElementById('rPass2').value;
-      ['rNameErr','rEmailErr','rPassErr','rPass2Err'].forEach(removeErr);
+      ['rNameErr','rEmailErr','rPhoneErr','rPassErr','rPass2Err'].forEach(removeErr);
       let ok = true;
       if (name.trim() === '') { showErr('rName','rNameErr','Nama wajib diisi.'); ok = false; }
       if (!okEmail(email)) { showErr('rEmail','rEmailErr','Email tidak valid.'); ok = false; }
+      if (!okPhone(phone)) { showErr('rPhone','rPhoneErr','Nomor HP wajib diisi (10-13 digit).'); ok = false; }
       if (!okPass(pass)) { showErr('rPass','rPassErr','Password minimal 8 karakter.'); ok = false; }
       if (pass !== pass2) { showErr('rPass2','rPass2Err','Password tidak cocok.'); ok = false; }
       if (!ok) return;
@@ -92,7 +99,7 @@ document.addEventListener('DOMContentLoaded', () => {
       try {
         const data = await apiFetch('/auth/register', {
           method: 'POST',
-          body: JSON.stringify({ name: name.trim(), email: email.trim(), password: pass }),
+          body: JSON.stringify({ name: name.trim(), email: email.trim(), phone: phone.trim(), password: pass }),
         });
         setAuth(data.token, data.user);
         redirectAfterAuth(data.user);

@@ -2,7 +2,6 @@ function esc(s) {
   return String(s || '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 }
 
-const MOOD_EMOJI = ['😞', '🙁', '😐', '🙂', '😄'];
 const MOOD_LABELS = ['Sangat buruk', 'Buruk', 'Biasa saja', 'Baik', 'Sangat baik'];
 
 function doLogout() {
@@ -10,29 +9,28 @@ function doLogout() {
   window.location.href = '../index.html';
 }
 
-function getMoods() {
-  try {
-    return JSON.parse(localStorage.getItem('mindspace_moods') || '[]');
-  } catch {
-    return [];
-  }
+function fmtDate(d) {
+  const dt = new Date(d);
+  return isNaN(dt) ? '' : dt.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
 }
 
-function renderMoodHistory(box) {
-  const moods = getMoods();
-  if (!moods.length) {
-    box.innerHTML = '<p class="sub">Belum ada catatan mood.</p>';
-    return;
-  }
-  box.innerHTML = [...moods].reverse().slice(0, 10).map(m => {
-    const dt = new Date(m.d);
-    return `
+async function renderMoodHistory(box) {
+  try {
+    const data = await apiFetch('/mood');
+    const moods = data.moods || [];
+    if (!moods.length) {
+      box.innerHTML = '<p class="sub">Belum ada catatan mood.</p>';
+      return;
+    }
+    box.innerHTML = moods.slice(0, 10).map(m => `
       <div class="hist-item">
-        <div class="date">${esc(dt.toLocaleDateString('id-ID'))}</div>
-        <p><span class="mood-emoji">${MOOD_EMOJI[m.v] || ''}</span> ${esc(MOOD_LABELS[m.v] || '')}${m.n ? ' — ' + esc(m.n) : ''}</p>
+        <div class="date">${esc(fmtDate(m.logged_at))}</div>
+        <p>${esc(MOOD_LABELS[m.mood_value] || '')}${m.note ? ' — ' + esc(m.note) : ''}</p>
       </div>
-    `;
-  }).join('');
+    `).join('');
+  } catch {
+    box.innerHTML = '<p class="sub">Gagal memuat riwayat mood.</p>';
+  }
 }
 
 async function renderScreeningHistory(box) {
@@ -75,6 +73,7 @@ function enterEditMode() {
   const user = getAuthUser();
   document.getElementById('editName').value = (user && user.name) || '';
   document.getElementById('editEmail').value = (user && user.email) || '';
+  document.getElementById('editPhone').value = (user && user.phone) || '';
   document.getElementById('editForm').style.display = 'block';
   document.getElementById('profileInfo').style.display = 'none';
   document.getElementById('editErr').textContent = '';
@@ -84,10 +83,12 @@ async function submitEdit(e) {
   e.preventDefault();
   const body = {};
   const name = document.getElementById('editName').value.trim();
+  const phone = document.getElementById('editPhone').value.trim();
   const currentPassword = document.getElementById('editCurrentPass').value;
   const newPassword = document.getElementById('editNewPass').value;
 
   if (name) body.name = name;
+  if (phone) body.phone = phone;
   if (newPassword) {
     if (!currentPassword) {
       document.getElementById('editErr').textContent = 'Password saat ini wajib diisi untuk mengganti password.';
@@ -104,6 +105,7 @@ async function submitEdit(e) {
     setAuth(getToken(), data.user);
     document.getElementById('pfName').textContent = data.user.name;
     document.getElementById('pfEmail').textContent = data.user.email;
+    document.getElementById('pfPhone').textContent = data.user.phone;
     document.getElementById('editForm').style.display = 'none';
     document.getElementById('profileInfo').style.display = 'block';
     document.getElementById('pfSuccess').textContent = 'Profil berhasil diperbarui.';
@@ -120,6 +122,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (user) {
     document.getElementById('pfName').textContent = user.name;
     document.getElementById('pfEmail').textContent = user.email;
+    document.getElementById('pfPhone').textContent = user.phone || '—';
     document.getElementById('pfRole').textContent = user.role;
   }
 
@@ -138,8 +141,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
   if (editForm) editForm.addEventListener('submit', submitEdit);
 
-  renderMoodHistory(document.getElementById('moodHistory'));
   await Promise.all([
+    renderMoodHistory(document.getElementById('moodHistory')),
     renderScreeningHistory(document.getElementById('screenHistory')),
     renderReservationHistory(document.getElementById('reservationHistory')),
   ]);

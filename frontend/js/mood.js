@@ -1,100 +1,96 @@
-const MOOD_EMOJI = ['😞', '🙁', '😐', '🙂', '😄'];
 const MOOD_LABELS = ['Sangat buruk', 'Buruk', 'Biasa saja', 'Baik', 'Sangat baik'];
-
-function getMoods() {
-  try {
-    return JSON.parse(localStorage.getItem('mindspace_moods') || '[]');
-  } catch {
-    return [];
-  }
-}
-
-function saveMoods(moods) {
-  localStorage.setItem('mindspace_moods', JSON.stringify(moods.slice(-30)));
-}
-
-function fmtDateKey(d) {
-  return d.toDateString();
-}
 
 function esc(s) {
   return String(s || '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 }
 
+function fmtDate(d) {
+  const dt = new Date(d);
+  return isNaN(dt) ? '' : dt.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+}
+
+function fmtTodayKey() {
+  const d = new Date();
+  const off = d.getTimezoneOffset();
+  return new Date(d.getTime() - off * 60000).toISOString().slice(0, 10);
+}
+
+let todayMood = null;
+
 function renderMoodPicker() {
   const box = document.getElementById('moodPicker');
-  const today = fmtDateKey(new Date());
-  const moods = getMoods();
-  const t = moods.find(m => m.d === today);
-  box.innerHTML = MOOD_EMOJI.map((e, i) =>
-    `<button class="${t && t.v === i ? 'sel' : ''}" data-v="${i}" aria-label="${MOOD_LABELS[i]}">${e}</button>`
-  ).join('');
-  box.querySelectorAll('button').forEach(btn => {
-    btn.addEventListener('click', () => selectMood(Number(btn.dataset.v)));
+  if (!box) return;
+  box.innerHTML = MOOD_LABELS.map((label, i) => `
+    <label class="mood-group">
+      <input type="radio" name="mood" class="mood-input" value="${i}" data-v="${i}" ${todayMood && todayMood.value === i ? 'checked' : ''}>
+      <span class="card mood-btn">${esc(label)}</span>
+    </label>
+  `).join('');
+
+  box.querySelectorAll('.mood-input').forEach(input => {
+    input.addEventListener('change', () => selectMood(Number(input.value)));
   });
-  const note = document.getElementById('moodNote');
-  if (note && t) {
-    if (t.n) note.value = t.n;
-    document.getElementById('moodStatus').textContent = 'Mood hari ini sudah tercatat. Kamu bisa memperbaruinya.';
+
+  const label = document.getElementById('moodLabel');
+  if (label) {
+    label.textContent = todayMood ? MOOD_LABELS[todayMood.value] : 'Biasa saja';
+    label.style.opacity = todayMood ? '1' : '0';
   }
+  const saveBtn = document.getElementById('saveMood');
+  if (saveBtn) saveBtn.disabled = !todayMood;
 }
 
 function selectMood(v) {
-  document.querySelectorAll('#moodPicker button').forEach(btn => {
-    btn.classList.toggle('sel', Number(btn.dataset.v) === v);
-  });
-  document.getElementById('moodLabel').textContent = MOOD_LABELS[v];
-  document.getElementById('moodLabel').style.opacity = '1';
-  document.getElementById('saveMood').disabled = false;
+  const label = document.getElementById('moodLabel');
+  if (label) { label.textContent = MOOD_LABELS[v]; label.style.opacity = '1'; }
+  const saveBtn = document.getElementById('saveMood');
+  if (saveBtn) saveBtn.disabled = false;
 }
 
-function saveMood() {
-  const sel = document.querySelector('#moodPicker button.sel');
+async function saveMood() {
+  const sel = document.querySelector('#moodPicker .mood-input:checked');
   if (!sel) {
     alert('Pilih suasana hati terlebih dahulu.');
     return;
   }
-  const v = Number(sel.dataset.v);
+  const v = Number(sel.value);
   const note = document.getElementById('moodNote').value.trim();
-  const today = fmtDateKey(new Date());
-  const moods = getMoods().filter(m => m.d !== today);
-  moods.push({ d: today, v, n: note || null });
-  saveMoods(moods);
-  renderMoodPicker();
-  renderMoodHistory();
-  document.getElementById('moodStatus').textContent = 'Mood tersimpan. Terima kasih sudah berbagi.';
-  document.getElementById('moodLabel').style.opacity = '0';
-  document.getElementById('moodNote').value = '';
-  document.getElementById('saveMood').disabled = true;
-}
-
-function renderMoodHistory() {
-  const box = document.getElementById('moodHistory');
-  const moods = getMoods();
-  if (!moods.length) {
-    box.innerHTML = '<p class="sub">Belum ada catatan mood.</p>';
-    return;
+  try {
+    const data = await apiFetch('/mood', {
+      method: 'POST',
+      body: JSON.stringify({ value: v, note: note || null }),
+    });
+    todayMood = data.mood ? { value: data.mood.mood_value, note: data.mood.note } : { value: v, note: note || null };
+    const status = document.getElementById('moodStatus');
+    if (status) status.textContent = 'Mood tersimpan. Terima kasih sudah berbagi.';
+    await renderMoodHistory();
+  } catch (err) {
+    alert(err.message);
   }
-  box.innerHTML = [...moods].reverse().map(m => {
-    const dt = new Date(m.d);
-    const emoji = MOOD_EMOJI[m.v] || '';
-    const label = MOOD_LABELS[m.v] || '';
-    return `
-      <div class="hist-item">
-        <div class="date">${esc(dt.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }))}</div>
-        <p><span class="mood-emoji">${emoji}</span> ${esc(label)}${m.n ? ' — ' + esc(m.n) : ''}</p>
-      </div>
-    `;
-  }).join('');
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  renderMoodPicker();
-  renderMoodHistory();
+async function renderMoodHistory() {
+  const box = document.getElementById('moodHistory');
+  if (!box) return;
+  try {
+    const data = await apiFetch('/mood');
+    const moods = data.moods || [];
+    if (!moods.length) {
+      box.innerHTML = '<p class="sub">Belum ada catatan mood.</p>';
+      return;
+    }
+    box.innerHTML = moods.map(m => `
+      <div class="hist-item">
+        <div class="date">${esc(fmtDate(m.logged_at))}</div>
+        <p><span class="mood-emoji"></span> ${esc(MOOD_LABELS[m.mood_value] || '')}${m.note ? ' — ' + esc(m.note) : ''}</p>
+      </div>
+    `).join('');
+  } catch (err) {
+    box.innerHTML = `<p class="sub">Gagal memuat riwayat mood: ${esc(err.message)}</p>`;
+  }
+}
 
-  const saveBtn = document.getElementById('saveMood');
-  if (saveBtn) saveBtn.addEventListener('click', saveMood);
-
+document.addEventListener('DOMContentLoaded', async () => {
   const logoutBtn = document.getElementById('logoutBtn');
   if (logoutBtn) {
     logoutBtn.addEventListener('click', () => {
@@ -102,4 +98,23 @@ document.addEventListener('DOMContentLoaded', () => {
       window.location.href = '../index.html';
     });
   }
+
+  const saveBtn = document.getElementById('saveMood');
+  if (saveBtn) saveBtn.addEventListener('click', saveMood);
+
+  try {
+    const data = await apiFetch('/mood');
+    const moods = data.moods || [];
+    const t = moods.find(m => String(m.logged_at).slice(0, 10) === fmtTodayKey());
+    todayMood = t ? { value: t.mood_value, note: t.note } : null;
+    if (todayMood && todayMood.note) {
+      const note = document.getElementById('moodNote');
+      if (note) note.value = todayMood.note;
+    }
+  } catch {
+    todayMood = null;
+  }
+
+  renderMoodPicker();
+  await renderMoodHistory();
 });

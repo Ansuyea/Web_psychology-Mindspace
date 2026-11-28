@@ -11,7 +11,7 @@ const signToken = (user) => {
 };
 
 export const register = async (req, res) => {
-  const { name, email, password } = req.body;
+  const { name, email, phone, password } = req.body;
   try {
     const [existing] = await pool.query('SELECT id FROM users WHERE email = ?', [email]);
     if (existing.length) {
@@ -20,15 +20,15 @@ export const register = async (req, res) => {
 
     const hashed = await bcrypt.hash(password, 10);
     const [result] = await pool.query(
-      'INSERT INTO users (name, email, password_hash) VALUES (?, ?, ?)',
-      [name.trim(), email.trim(), hashed]
+      'INSERT INTO users (name, email, phone, password_hash) VALUES (?, ?, ?, ?)',
+      [name.trim(), email.trim(), String(phone).trim(), hashed]
     );
 
     const token = signToken({ id: result.insertId, role: 'user' });
     res.status(201).json({
       message: 'Registrasi berhasil.',
       token,
-      user: { id: result.insertId, name: name.trim(), email: email.trim(), role: 'user' },
+      user: { id: result.insertId, name: name.trim(), email: email.trim(), phone: String(phone).trim(), role: 'user' },
     });
   } catch (err) {
     console.error(err);
@@ -40,7 +40,7 @@ export const login = async (req, res) => {
   const { email, password } = req.body;
   try {
     const [rows] = await pool.query(
-      'SELECT id, name, email, password_hash, role FROM users WHERE email = ?',
+      'SELECT id, name, email, phone, password_hash, role FROM users WHERE email = ?',
       [email]
     );
 
@@ -58,7 +58,7 @@ export const login = async (req, res) => {
     res.json({
       message: 'Login berhasil.',
       token,
-      user: { id: user.id, name: user.name, email: user.email, role: user.role },
+      user: { id: user.id, name: user.name, email: user.email, phone: user.phone, role: user.role },
     });
   } catch (err) {
     console.error(err);
@@ -73,7 +73,7 @@ export const logout = (req, res) => {
 export const me = async (req, res) => {
   try {
     const [rows] = await pool.query(
-      'SELECT id, name, email, role, created_at FROM users WHERE id = ?',
+      'SELECT id, name, email, phone, role, created_at FROM users WHERE id = ?',
       [req.user.id]
     );
     if (!rows.length) {
@@ -87,7 +87,7 @@ export const me = async (req, res) => {
 };
 
 export const updateMe = async (req, res) => {
-  const { name, currentPassword, newPassword } = req.body || {};
+  const { name, phone, currentPassword, newPassword } = req.body || {};
   try {
     const [rows] = await pool.query('SELECT password_hash FROM users WHERE id = ?', [req.user.id]);
     if (!rows.length) {
@@ -104,6 +104,16 @@ export const updateMe = async (req, res) => {
       }
       sets.push('name = ?');
       params.push(newName);
+    }
+
+    const newPhone = phone !== undefined ? String(phone).trim() : null;
+    if (newPhone !== null) {
+      const digits = newPhone.replace(/\D/g, '');
+      if (digits.length < 10 || digits.length > 13) {
+        return res.status(400).json({ message: 'Nomor HP harus 10-13 digit.' });
+      }
+      sets.push('phone = ?');
+      params.push(newPhone);
     }
 
     if (newPassword !== undefined && newPassword !== null && String(newPassword) !== '') {
@@ -130,7 +140,7 @@ export const updateMe = async (req, res) => {
     await pool.query(`UPDATE users SET ${sets.join(', ')} WHERE id = ?`, params);
 
     const [updated] = await pool.query(
-      'SELECT id, name, email, role FROM users WHERE id = ?',
+      'SELECT id, name, email, phone, role FROM users WHERE id = ?',
       [req.user.id]
     );
     res.json({ message: 'Profil diperbarui.', user: updated[0] });

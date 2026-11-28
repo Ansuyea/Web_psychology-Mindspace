@@ -1,90 +1,145 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Profil — MindSpace</title>
-  <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/profile.css">
-  <link rel="stylesheet" href="../css/dashboard.css">
-  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile — MindSpace</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml" />
 </head>
 <body>
-  <nav class="nav">
-    <div class="container">
-      <a href="dashboard.html" class="brand">Mind<span>Space</span></a>
-      <div class="nav-links" id="navLinks">
-        <a href="mood.html">Mood Tracking</a>
-        <a href="reservation.html">Reservasi</a>
-        <a href="articles.html">Artikel</a>
-        <a href="quiz.html">Layanan Tes</a>
-      </div>
-      <div class="nav-cta">
-        <a href="profile.html" class="btn ghost sm">Profil</a>
-        <button class="btn primary sm" id="logoutBtn">Keluar</button>
-      </div>
-      <button class="menu-btn" id="menuBtn" aria-label="Menu">&#9776;</button>
-    </div>
-  </nav>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-mood" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"></circle>
+      <path d="M8 14c1 1.5 2.5 2.2 4 2.2s3-.7 4-2.2M9 9.5h.01M15 9.5h.01"></path>
+    </symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24">
+      <rect x="4" y="5" width="16" height="15" rx="3"></rect>
+      <path d="M8 3v4M16 3v4M4 10h16"></path>
+    </symbol>
+    <symbol id="i-user" viewBox="0 0 24 24">
+      <circle cx="12" cy="8" r="4"></circle>
+      <path d="M4 20c1-4 4-6 8-6s7 2 8 6"></path>
+    </symbol>
+    <symbol id="i-article" viewBox="0 0 24 24">
+      <path d="M6 4h9l3 3v13H6z"></path>
+      <path d="M9 11h6M9 15h6"></path>
+    </symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24">
+      <path d="M9 4h6v5l4 9a2 2 0 0 1-2 3H7a2 2 0 0 1-2-3l4-9z"></path>
+    </symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24">
+      <path d="M10 4H6v16h4M14 8l4 4-4 4M18 12H9"></path>
+    </symbol>
+    <symbol id="i-home" viewBox="0 0 24 24">
+      <path d="M3 10.5L12 3l9 7.5"></path>
+      <path d="M5 9.5V21h14V9.5"></path>
+    </symbol>
+  </svg>
 
-  <section class="section">
-    <div class="container">
-      <h2>Profil Saya</h2>
-      <p class="sub">Data diri dan riwayat Anda.</p>
+  <div class="app-shell">
+    <aside class="side">
+      <a href="../index.html" class="logo">Mind<br>Space</a>
+      <nav class="side-nav">
+        <a href="dashboard.html" class="ni">
+          <svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-home"/></svg><span>Dashboard</span>
+        </a>
+        <a href="mood.html" class="ni">
+          <svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-mood"/></svg><span>Mood Tracking</span>
+        </a>
+        <a href="reservation.html" class="ni">
+          <svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-calendar"/></svg><span>Reservasi</span>
+        </a>
+        <a href="profile.html" class="ni on">
+          <svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-user"/></svg><span>Profile</span>
+        </a>
+        <a href="articles.html" class="ni">
+          <svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-article"/></svg><span>Artikel</span>
+        </a>
+        <a href="quiz.html" class="ni">
+          <svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-flask"/></svg><span>Layanan Tes</span>
+        </a>
+      </nav>
+      <a href="#" class="ni out" id="logoutBtn">
+        <svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-logout"/></svg><span>Logout</span>
+      </a>
+    </aside>
 
-      <div class="profile-card">
-        <h3>Data Diri</h3>
-        <div id="profileInfo">
-          <div class="p-row"><span>Nama</span><strong id="pfName">...</strong></div>
-          <div class="p-row"><span>Email</span><strong id="pfEmail">...</strong></div>
-          <div class="p-row"><span>Role</span><strong id="pfRole">...</strong></div>
-          <p class="sub" id="pfSuccess" style="margin-top:12px;color:var(--yellow)"></p>
-          <button class="btn ghost sm" id="editBtn" style="margin-top:14px">Edit Profil</button>
+    <main class="main">
+      <div>
+        <span class="chip">Profile</span>
+        <h1 class="h mt-16">Data Diri</h1>
+        <p class="sub mt-8">Kelola informasi dan riwayatmu di MindSpace.</p>
+      </div>
+
+      <div class="card card-col" id="profileInfo">
+        <div class="card-row">
+          <div class="ic ic-lg"><svg class="icon" width="28" height="28" aria-hidden="true"><use href="#i-user"/></svg></div>
+          <div class="psy-info">
+            <h3 class="psy-name" id="pfName">...</h3>
+            <p class="sub sub-sm"><span id="pfEmail">...</span> &middot; <span id="pfPhone">...</span></p>
+          </div>
+          <button type="button" class="btn btn-secondary" id="editBtn">Edit Profile</button>
         </div>
-
-        <form id="editForm" style="display:none">
-          <div class="inp">
-            <label for="editName">Nama</label>
-            <input type="text" id="editName" class="free-text" placeholder="Nama lengkap">
-          </div>
-          <div class="inp">
-            <label for="editEmail">Email</label>
-            <input type="email" id="editEmail" class="free-text" disabled style="opacity:.6">
-          </div>
-          <div class="inp">
-            <label for="editCurrentPass">Password saat ini (diperlukan jika ganti password)</label>
-            <input type="password" id="editCurrentPass" class="free-text" placeholder="••••••••">
-          </div>
-          <div class="inp">
-            <label for="editNewPass">Password baru (opsional, min 8 karakter)</label>
-            <input type="password" id="editNewPass" class="free-text" placeholder="••••••••">
-          </div>
-          <p class="err" id="editErr" style="display:block"></p>
-          <div style="display:flex;gap:12px;margin-top:8px">
-            <button type="submit" class="btn primary sm">Simpan</button>
-            <button type="button" class="btn ghost sm" id="cancelEdit">Batal</button>
-          </div>
-        </form>
+        <div class="p-row"><span>Role</span><strong id="pfRole">...</strong></div>
+        <p class="sub sub-sm" id="pfSuccess" style="color:var(--navy-primary)"></p>
       </div>
 
-      <div class="profile-card">
-        <h3>Riwayat Mood Tracking</h3>
+      <form class="card card-col" id="editForm" style="display:none">
+        <h3 class="psy-name">Edit Profile</h3>
+        <div class="form-group">
+          <label for="editName" class="form-label">Nama</label>
+          <input type="text" id="editName" class="form-input" placeholder="Nama lengkap">
+        </div>
+        <div class="form-group">
+          <label for="editEmail" class="form-label">Email</label>
+          <input type="email" id="editEmail" class="form-input" disabled style="opacity:.6">
+        </div>
+        <div class="form-group">
+          <label for="editPhone" class="form-label">Phone</label>
+          <input type="tel" id="editPhone" class="form-input" placeholder="08xxxxxxxxxx">
+        </div>
+        <div class="form-group">
+          <label for="editCurrentPass" class="form-label">Password saat ini (diperlukan jika ganti password)</label>
+          <input type="password" id="editCurrentPass" class="form-input" placeholder="••••••••">
+        </div>
+        <div class="form-group">
+          <label for="editNewPass" class="form-label">Password baru (opsional, min 8 karakter)</label>
+          <input type="password" id="editNewPass" class="form-input" placeholder="••••••••">
+        </div>
+        <p class="err" id="editErr" style="display:block"></p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <button type="submit" class="btn btn-primary">Simpan</button>
+          <button type="button" class="btn btn-secondary" id="cancelEdit">Batal</button>
+        </div>
+      </form>
+
+      <div class="card card-col">
+        <p class="lbl">Riwayat Mood Tracking</p>
         <div id="moodHistory"><p class="sub">Memuat...</p></div>
       </div>
 
-      <div class="profile-card">
-        <h3>Riwayat Skrining</h3>
+      <div class="card card-col">
+        <p class="lbl">Riwayat Skrining</p>
         <div id="screenHistory"><p class="sub">Memuat...</p></div>
       </div>
 
-      <div class="profile-card">
-        <h3>Riwayat Reservasi</h3>
+      <div class="card card-col">
+        <p class="lbl">Riwayat Reservasi</p>
         <div id="reservationHistory"><p class="sub">Memuat...</p></div>
       </div>
 
-      <button class="btn ghost" id="logoutBtn2" style="margin-top:24px">Keluar</button>
-    </div>
-  </section>
+      <button type="button" class="btn btn-secondary" id="logoutBtn2" style="align-self:flex-start">Keluar</button>
+    </main>
+  </div>
 
   <script src="../js/main.js"></script>
   <script src="../js/api.js"></script>

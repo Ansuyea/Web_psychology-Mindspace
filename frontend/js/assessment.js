@@ -125,7 +125,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         <h3>Ringkasan Asesmen</h3>
         <p>${esc(data.summary)}</p>
         <p class="note">Ringkasan ini bukan diagnosis dan tidak menggantikan pemeriksaan profesional.</p>
-        <a href="psychologists.html" class="btn primary" style="margin-top:16px">Lihat Rekomendasi</a>
+        <a href="psychologists.html" class="btn btn-primary" style="margin-top:16px">Lihat Rekomendasi</a>
       `;
       submitBtn.style.display = 'none';
     } catch (err) {

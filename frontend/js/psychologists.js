@@ -15,14 +15,16 @@ document.addEventListener('DOMContentLoaded', async () => {
     const { psychologists, hasCategory } = data;
 
     list.innerHTML = psychologists.map(p => `
-      <div class="psy">
-        <div class="av">${esc(p.name.charAt(0))}</div>
-        <div class="psy-info">
-          <h3>${esc(p.name)} ${p.isRelevant ? '<span class="chip" style="background:var(--yellow);color:var(--purple-dark)">Relevan</span>' : ''}</h3>
-          <div class="field">${esc(p.bio) || 'Psikolog terverifikasi.'}</div>
-          <div class="chips">${p.areas.map(a => `<span class="chip">${esc(a.name)}</span>`).join('')}</div>
-          <a href="reservation.html?psychologist_id=${p.id}" class="btn primary sm" style="margin-top:16px">Lihat Jadwal</a>
+      <div class="card card-col quick-card">
+        <div class="card-row">
+          <div class="ic ic-lg"><svg class="icon" width="28" height="28" aria-hidden="true"><use href="#i-user"/></svg></div>
+          <div class="psy-info">
+            <h3 class="psy-name">${esc(p.name)} ${p.isRelevant ? '<span class="chip">Relevan</span>' : ''}</h3>
+          </div>
         </div>
+        <p class="sub sub-sm">${esc(p.bio) || 'Psikolog terverifikasi.'}</p>
+        <div class="chips">${p.areas.map(a => `<span class="chip">${esc(a.name)}</span>`).join('')}</div>
+        <a href="reservation.html?psychologist_id=${p.id}" class="btn btn-primary btn-sm" style="align-self:flex-start">Lihat Jadwal</a>
       </div>
     `).join('');
 

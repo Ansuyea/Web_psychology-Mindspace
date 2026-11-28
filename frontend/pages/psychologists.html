@@ -1,45 +1,67 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Psikolog — MindSpace</title>
-  <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/list.css">
-  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml" />
 </head>
 <body>
-  <nav class="nav">
-    <div class="container">
-      <a href="../index.html" class="brand">Mind<span>Space</span></a>
-      <div class="nav-links" id="navLinks">
-        <a href="articles.html">Artikel</a>
-      </div>
-      <div class="nav-cta">
-        <a href="login.html" class="btn ghost sm">Masuk</a>
-        <a href="register.html" class="btn primary sm">Daftar</a>
-      </div>
-      <button class="menu-btn" id="menuBtn" aria-label="Menu">&#9776;</button>
+  <div class="page-wrapper">
+    <div class="stars-layer" aria-hidden="true">
+      <img src="../assets/picture/white-stars.png" alt="" class="star star-1" />
+      <img src="../assets/picture/yellow-stars.png" alt="" class="star star-2" />
+      <img src="../assets/picture/yellow-stars.png" alt="" class="star star-3" />
+      <img src="../assets/picture/white-stars.png" alt="" class="star star-4" />
     </div>
-  </nav>
 
-  <section class="section">
-    <div class="container">
-      <h2>Temukan Psikolog</h2>
-      <p class="sub">Psikolog yang terverifikasi sesuai kebutuhanmu. Rekomendasi bersifat informatif.</p>
-      <div class="grid grid-2" id="psychList"></div>
-    </div>
-  </section>
-
-  <footer class="footer">
-    <div class="container">
-      <p>&copy; 2026 MindSpace. Rekomendasi bersifat informatif, bukan diagnosis.</p>
-      <div class="footer-links">
-        <a href="articles.html">Artikel</a>
-        <a href="../index.html">Beranda</a>
+    <header class="site-header">
+      <div class="header-top">
+        <a href="../index.html" class="brand-logo" aria-label="MindSpace Home">
+          <img src="../assets/picture/logo.png" alt="MindSpace Logo" />
+        </a>
+        <div class="auth-actions">
+          <a href="login.html" class="btn-login">Log In</a>
+          <a href="register.html" class="btn btn-primary btn-sm">Get Started</a>
+        </div>
       </div>
-    </div>
-  </footer>
+      <nav class="main-nav" aria-label="Navigasi Utama">
+        <ul class="nav-list">
+          <li><a href="../index.html#pick-a-card" class="nav-link">How It Works</a></li>
+          <li><a href="../index.html#nebula-companion" class="nav-link">Features</a></li>
+          <li><a href="articles.html" class="nav-link">Articles</a></li>
+          <li><a href="../index.html#explore-discover" class="nav-link">Explore</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="i-user" viewBox="0 0 24 24">
+        <circle cx="12" cy="8" r="4"></circle>
+        <path d="M4 20c1-4 4-6 8-6s7 2 8 6"></path>
+      </symbol>
+    </svg>
+
+    <main class="auth-container" style="flex-direction:column;gap:24px;align-items:stretch;max-width:880px;margin:0 auto;width:100%">
+      <div>
+        <span class="chip">Psikolog</span>
+        <h1 class="h mt-16">Temukan Psikolog</h1>
+        <p class="sub mt-8">Psikolog terverifikasi sesuai kebutuhanmu. Rekomendasi bersifat informatif.</p>
+      </div>
+      <div class="grid grid-220" id="psychList">
+        <p class="sub">Memuat...</p>
+      </div>
+    </main>
+  </div>
 
   <script src="../js/main.js"></script>
   <script src="../js/api.js"></script>

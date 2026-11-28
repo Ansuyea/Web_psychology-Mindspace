@@ -23,20 +23,33 @@ function getAuthUser() {
 }
 
 async function apiFetch(path, options = {}) {
-  const opts = { ...options };
-  opts.headers = { 'Content-Type': 'application/json', ...(opts.headers || {}) };
+  const opts = {
+    mode: 'cors',
+    ...options,
+  };
+
+  opts.headers = {
+    'Content-Type': 'application/json',
+    ...(opts.headers || {}),
+  };
+
   const token = getToken();
-  if (token) opts.headers.Authorization = `Bearer ${token}`;
+  if (token) {
+    opts.headers.Authorization = `Bearer ${token}`;
+  }
 
   const res = await fetch(API_URL + path, opts);
   let data = null;
+
   try {
     data = await res.json();
   } catch {
-    // body kosong
+    // body kosong atau bukan JSON
   }
+
   if (!res.ok) {
     throw new Error((data && data.message) || 'Terjadi kesalahan.');
   }
+
   return data;
 }

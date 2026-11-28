@@ -1,49 +1,96 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Artikel — MindSpace</title>
-  <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/list.css">
-  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml" />
 </head>
 <body>
-  <nav class="nav">
-    <div class="container">
-      <a href="../index.html" class="brand">Mind<span>Space</span></a>
-      <div class="nav-links" id="navLinks">
-        <a href="articles.html">Artikel</a>
-      </div>
-      <div class="nav-cta">
-        <a href="login.html" class="btn ghost sm">Masuk</a>
-        <a href="register.html" class="btn primary sm">Daftar</a>
-      </div>
-      <button class="menu-btn" id="menuBtn" aria-label="Menu">&#9776;</button>
-    </div>
-  </nav>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-mood" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"></circle>
+      <path d="M8 14c1 1.5 2.5 2.2 4 2.2s3-.7 4-2.2M9 9.5h.01M15 9.5h.01"></path>
+    </symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24">
+      <rect x="4" y="5" width="16" height="15" rx="3"></rect>
+      <path d="M8 3v4M16 3v4M4 10h16"></path>
+    </symbol>
+    <symbol id="i-user" viewBox="0 0 24 24">
+      <circle cx="12" cy="8" r="4"></circle>
+      <path d="M4 20c1-4 4-6 8-6s7 2 8 6"></path>
+    </symbol>
+    <symbol id="i-article" viewBox="0 0 24 24">
+      <path d="M6 4h9l3 3v13H6z"></path>
+      <path d="M9 11h6M9 15h6"></path>
+    </symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24">
+      <path d="M9 4h6v5l4 9a2 2 0 0 1-2 3H7a2 2 0 0 1-2-3l4-9z"></path>
+    </symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24">
+      <path d="M10 4H6v16h4M14 8l4 4-4 4M18 12H9"></path>
+    </symbol>
+    <symbol id="i-home" viewBox="0 0 24 24">
+      <path d="M3 10.5L12 3l9 7.5"></path>
+      <path d="M5 9.5V21h14V9.5"></path>
+    </symbol>
+  </svg>
 
-  <section class="section">
-    <div class="container">
-      <h2>Artikel Kesehatan Mental</h2>
-      <p class="sub">Edukasi untuk membantu kamu memahami dirimu. Konten ini bukan pengganti konsultasi profesional.</p>
+  <div class="app-shell">
+    <aside class="side">
+      <a href="../index.html" class="logo">Mind<br>Space</a>
+      <nav class="side-nav">
+        <a href="dashboard.html" class="ni">
+          <svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-home"/></svg><span>Dashboard</span>
+        </a>
+        <a href="mood.html" class="ni">
+          <svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-mood"/></svg><span>Mood Tracking</span>
+        </a>
+        <a href="reservation.html" class="ni">
+          <svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-calendar"/></svg><span>Reservasi</span>
+        </a>
+        <a href="profile.html" class="ni">
+          <svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-user"/></svg><span>Profile</span>
+        </a>
+        <a href="articles.html" class="ni on">
+          <svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-article"/></svg><span>Artikel</span>
+        </a>
+        <a href="quiz.html" class="ni">
+          <svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-flask"/></svg><span>Layanan Tes</span>
+        </a>
+      </nav>
+      <a href="#" class="ni out" id="logoutBtn">
+        <svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-logout"/></svg><span>Logout</span>
+      </a>
+    </aside>
+
+    <main class="main">
+      <div>
+        <span class="chip">Artikel</span>
+        <h1 class="h mt-16">Explore &amp; Discover</h1>
+        <p class="sub mt-8">Bacaan seputar kesehatan mental untuk memahami dirimu lebih baik.</p>
+      </div>
+
       <input type="search" id="artSearch" class="search" placeholder="Cari artikel...">
-      <div class="grid grid-3" id="artList"></div>
-    </div>
-  </section>
 
-  <footer class="footer">
-    <div class="container">
-      <p>&copy; 2026 MindSpace.</p>
-      <div class="footer-links">
-        <a href="psychologists.html">Psikolog</a>
-        <a href="../index.html">Beranda</a>
+      <div class="articles-grid" id="artList">
+        <p class="sub">Memuat...</p>
       </div>
-    </div>
-  </footer>
+    </main>
+  </div>
 
   <script src="../js/main.js"></script>
   <script src="../js/api.js"></script>
+  <script src="../js/guard.js"></script>
   <script src="../js/articles.js"></script>
 </body>
 </html>

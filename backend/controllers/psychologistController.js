@@ -29,13 +29,13 @@ const getPsychologists = async (req, res) => {
   const categoryId = req.query.category_id ? Number(req.query.category_id) : null;
   try {
     const [rows] = await pool.query(
-      `SELECT p.id, u.name, p.bio, p.license_no,
+      `SELECT p.id, p.user_id AS userId, u.name, p.bio, p.license_no,
               COALESCE(GROUP_CONCAT(sa.name ORDER BY sa.name SEPARATOR '||'), '') AS areas
        FROM psychologists p
        JOIN users u ON u.id = p.user_id
        LEFT JOIN psychologist_service_areas psa ON psa.psychologist_id = p.id
        LEFT JOIN service_areas sa ON sa.id = psa.service_area_id
-       GROUP BY p.id, u.name, p.bio, p.license_no
+       GROUP BY p.id, p.user_id, u.name, p.bio, p.license_no
        ORDER BY u.name`
     );
 
@@ -67,6 +67,7 @@ const getPsychologists = async (req, res) => {
 
     const psychologists = rows.map((r) => ({
       id: r.id,
+      userId: r.userId,
       name: r.name,
       bio: r.bio,
       licenseNo: r.license_no,
@@ -105,8 +106,15 @@ const getMyReservations = async (req, res) => {
 
     const [rows] = await pool.query(
       `SELECT r.id, r.status, r.created_at,
+              client.id AS client_id,
               client.name AS client_name,
-              r.date, s.start_time, s.end_time
+              r.date, s.start_time, s.end_time,
+              (SELECT su.summary_text
+               FROM assessment_summaries su
+               JOIN assessment_attempts sa ON sa.id = su.attempt_id
+               WHERE su.user_id = client.id
+               ORDER BY sa.completed_at DESC
+               LIMIT 1) AS summary_text
        FROM reservations r
        JOIN users client ON client.id = r.user_id
        JOIN schedules s ON s.id = r.schedule_id

@@ -53,7 +53,7 @@ flowchart TD
 4. Sistem simpan jawaban + status.
 5. Sistem tampilkan ringkasan netral.
 6. Bila kategori teridentifikasi → rekomendasi psikolog relevan; jika tidak → opsi umum/daftar.
-7. Ringkasan hanya dibagikan ke psikolog atas persetujuan user.
+ 7. Ringkasan dapat dilihat psikolog yang menerima reservasi dari user.
 
 ### Detail alur mood tracking
 1. User membuka dashboard → menu mood.
@@ -80,7 +80,7 @@ flowchart LR
     D --> R[Reservasi Ditugaskan]
     D --> AS[Ringkasan Asesmen Klien]
     D --> U[Perbarui Status Konsultasi]
-    AS --> IZ[Hanya jika diizinkan user]
+    AS --> IZ[Pasien yang reservasi dengan psikolog ini]
 ```
 
 ---

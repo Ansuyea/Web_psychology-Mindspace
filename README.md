@@ -2,7 +2,7 @@
 
 Layanan informasi kesehatan mental & reservasi konsultasi psikolog. Asesmen awal, cari psikolog, reservasi, mood tracker, dan artikel edukasi.
 
-> **Catatan penting:** Asesmen **bukan alat diagnosis** dan tidak boleh diklaim menghasilkan diagnosis psikologis. Hasilnya hanya gambaran awal.
+> **Catatan penting:** Asesmen **bukan alat diagnosis** dan tidak boleh diklaim menghasilkan diagnosis psikologis. Hasilnya hanya gambaran awal untuk keperluan konsultasi.
 
 ## Tech Stack (MVP vanilla)
 
@@ -10,41 +10,69 @@ Layanan informasi kesehatan mental & reservasi konsultasi psikolog. Asesmen awal
 |---|---|
 | Frontend | HTML5, CSS3, JavaScript (vanilla) |
 | Backend | Node.js + Express.js |
-| Database | MySQL (MariaDB) via `mysql2` |
+| Database | MySQL |
 | Email | Nodemailer + SMTP |
 | Auth | JWT + bcryptjs |
+
+## Fitur
+
+- **Landing page** — penjelasan layanan & cara kerja, navigasi login/register.
+- **Registrasi & login** — validasi frontend+backend, password di-hash, JWT token, role-based access control (user / psikolog / admin).
+- **Asesmen awal** — 20 pertanyaan (5 bagian), penanganan jawaban dilewati/belum tahu/tidak yakin, ringkasan netral tanpa klaim diagnosis.
+- **Cari psikolog** — daftar psikolog dengan area layanan, personalisasi sesuai hasil asesmen (jika diketahui) atau daftar umum.
+- **Reservasi** — pilih slot tersedia, cegah double booking (backend transaksi + `UNIQUE schedule_id`), pembatalan, riwayat reservasi.
+- **Ringkasan asesmen di dashboard psikolog** — psikolog dapat melihat ringkasan asesmen klien yang melakukan reservasi dengannya (`client_id` + `summary_text` per reservasi).
+- **Mood tracking** — catat suasana hati harian (skala 5) + catatan opsional, riwayat mood.
+- **Artikel** — daftar, kategori, detail, pencarian; CRUD admin; link web eksternal.
+- **Email** — konfirmasi pembuatan & pembatalan reservasi (tanpa detail asesmen sensitif), fallback aman jika SMTP belum dikonfigurasi.
+- **Admin** — statistik, manajemen psikolog, area layanan, jadwal, reset password, artikel.
 
 ## Struktur
 
 ```
-frontend/   # halaman statis (HTML/CSS/JS)
-backend/    # Express API
-database/   # schema.sql + seed.sql
-Docs/       # brief, roadmap, user stories, ERD, dokumentasi fase
+mindspace/
+├── frontend/         
+│   ├── index.html    
+│   ├── pages/       
+│   ├── css/          
+│   └── js/           
+├── backend/          
+│   ├── app.js, server.js
+│   ├── config/database.js
+│   ├── controllers/
+│   ├── routes/
+│   ├── middleware/   
+│   ├── services/     
+│   └── validators/   
+├── database/        
+├── Docs/              
+├── .env.      
+├── .gitignore
+└── README.md
 ```
 
 ## Cara Menjalankan
 
 1. **Database** — pastikan MySQL/MariaDB (XAMPP) aktif. Buat database & isi seed:
-   ```bash
+   ```powershell
    mysql -u root < database/schema.sql
    mysql -u root < database/seed.sql
    ```
    (Jika `mysql` tidak ada di PATH, pakai `C:\xampp\mysql\bin\mysql.exe`.)
 
 2. **Backend**:
-   ```bash
+   ```powershell
    cd backend
    npm install
-   cp .env.example .env    # isi SMTP bila perlu
+   cp .env.example .env    # isi SMTP bila perlu email aktif
    npm run dev             # http://localhost:5000
    ```
    Cek: `GET http://localhost:5000/api/health` → `{"status":"ok","database":"terhubung"}`.
 
 3. **Frontend**:
-   ```bash
+   ```powershell
    cd frontend
-   npx http-server -p 8080   # atau buka index.html
+   npx http-server -p 8080   # atau buka index.html langsung via browser
    ```
    Buka `http://localhost:8080`.
 
@@ -58,18 +86,44 @@ Docs/       # brief, roadmap, user stories, ERD, dokumentasi fase
 
 ## Endpoint Utama
 
-| Method | Path | Akses |
-|---|---|---|
-| POST | `/api/auth/register` | public |
-| POST | `/api/auth/login` | public |
-| GET | `/api/auth/me` | user |
-| GET | `/api/assessment/questions` | user |
-| POST | `/api/assessment/attempts` | user |
-| GET | `/api/psychologists` | user |
-| GET | `/api/reservations/schedules` | user |
-| POST | `/api/reservations` | user |
-| GET | `/api/articles` | public |
-| GET | `/api/admin/stats` | admin |
+| Method | Path | Akses | Keterangan |
+|---|---|---|---|
+| POST | `/api/auth/register` | public | Daftar akun |
+| POST | `/api/auth/login` | public | Masuk |
+| GET | `/api/auth/me` | login | Data user login |
+| PUT | `/api/auth/me` | login | Update profil |
+| GET | `/api/assessment/questions` | login | Ambil pertanyaan asesmen |
+| POST | `/api/assessment/attempts` | login | Simpan jawaban asesmen |
+| GET | `/api/assessment/attempts` | login | Riwayat asesmen milik user |
+| GET | `/api/psychologists` | login | Daftar psikolog (+personalisasi) |
+| GET | `/api/psychologists/categories` | login | Kategori asesmen |
+| GET | `/api/psychologists/me/reservations` | login (psikolog) | Reservasi ditugaskan + ringkasan asesmen klien |
+| GET | `/api/psychologists/:id/schedules` | login | Jadwal per psikolog |
+| POST/PUT/DELETE | `/api/psychologists/schedules` | login (psikolog/admin) | Kelola jadwal |
+| GET | `/api/reservations/schedules` | login | Slot jadwal tersedia |
+| POST | `/api/reservations` | login | Buat reservasi |
+| GET | `/api/reservations` | login | Riwayat reservasi user |
+| PATCH | `/api/reservations/:id/cancel` | login | Batalkan reservasi |
+| GET | `/api/mood` | login | Riwayat mood |
+| POST | `/api/mood` | login | Simpan mood hari ini |
+| GET | `/api/articles` | public | Daftar artikel |
+| GET | `/api/articles/categories` | public | Kategori artikel |
+| GET | `/api/articles/:id` | public | Detail artikel |
+| POST/PUT/DELETE | `/api/articles` | admin | CRUD artikel |
+| GET | `/api/admin/stats` | admin | Statistik dasar |
+| POST/PUT/DELETE | `/api/admin/psychologists` | admin | Manajemen psikolog |
+| POST/PUT/DELETE | `/api/admin/service-areas` | admin | Manajemen area layanan |
+| POST/PUT/DELETE | `/api/admin/schedules` | admin | Manajemen jadwal |
+| POST | `/api/admin/reset-password/:userId` | admin | Reset password user |
+
+## Keamanan & Privasi
+
+- Password di-hash dengan `bcryptjs`, token JWT disimpan di `localStorage`.
+- Semua endpoint sensitif dilindungi `authMiddleware` + `roleMiddleware` di backend (bukan hanya disembunyikan di frontend).
+- Query pakai parameterized statement (`mysql2`) untuk mencegah SQL injection.
+- Detail jawaban asesmen **tidak** dikirim via email; hanya nama psikolog, tanggal, jam, status reservasi.
+- Ringkasan asesmen hanya bisa dilihat psikolog yang menerima reservasi dari user tersebut.
+- Rahasia disimpan di `.env` (JWT_SECRET, DB password, SMTP) — `.env` sudah di `.gitignore`, **jangan commit ke GitHub**.
 
 ## Dokumentasi
 

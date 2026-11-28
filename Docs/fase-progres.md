@@ -439,7 +439,7 @@ frontend/
 - [ ] **Email notifikasi:** kode Nodemailer sudah terpasang, tetapi `SMTP_HOST=smtp.example.com` (placeholder) sehingga email tidak benar-benar terkirim. Perlu isi kredensial SMTP asli di `.env`. (Akan aktif setelah `.env` diisi.)
 
 ### Psikolog
-- [ ] **Ringkasan asesmen klien (US-P03):** psikolog belum bisa melihat ringkasan asesmen klien. Belum ada mekanisme persetujuan eksplisit dari user dan endpoint terkait.
+- [x] **Ringkasan asesmen klien (US-P03):** psikolog bisa melihat ringkasan asesmen klien yang melakukan reservasi dengan dirinya. Endpoint `GET /psychologists/me/reservations` menyertakan `client_id` + `summary_text` (ringkasan terbaru) per reservasi; isolasi via `WHERE r.psychologist_id = ?`. Dashboard psikolog menampilkan tombol "Lihat Skrining" per reservasi.
 - [ ] **Perbarui status konsultasi (US-P04):** belum ada endpoint/UI untuk mengubah status reservasi (mis. `confirmed -> completed`).
 - [ ] **Dashboard psikolog lebih lengkap:** saat ini hanya daftar reservasi; belum ada tampilan jadwal, detail reservasi, atau kontrol status.
 

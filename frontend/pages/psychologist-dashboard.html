@@ -1,38 +1,104 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dashboard Psikolog — MindSpace</title>
-  <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/profile.css">
-  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml" />
 </head>
 <body>
-  <nav class="nav">
-    <div class="container">
-      <a href="psychologist-dashboard.html" class="brand">Mind<span>Space</span></a>
-      <div class="nav-links" id="navLinks">
-        <a href="articles.html">Artikel</a>
-      </div>
-      <div class="nav-cta">
-        <button class="btn primary sm" id="logoutBtn">Keluar</button>
-      </div>
-      <button class="menu-btn" id="menuBtn" aria-label="Menu">&#9776;</button>
-    </div>
-  </nav>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-logout" viewBox="24 24">
+      <path d="M10 4H6v16h4M14 8l4 4-4 4M18 12H9"></path>
+    </symbol>
+    <symbol id="i-user" viewBox="24 24">
+      <circle cx="12" cy="8" r="4"></circle>
+      <path d="M4 20c1-4 4-6 8-6s7 2 8 6"></path>
+    </symbol>
+  </svg>
 
-  <section class="section">
-    <div class="container">
-      <h2>Dashboard Psikolog</h2>
-      <p class="sub">Halo, <span id="psyName">...</span></p>
+  <div class="app-shell">
+    <aside class="side">
+      <a href="../index.html" class="logo">Mind<br>Space</a>
+      <nav class="side-nav">
+        <a href="#" class="ni on">
+          <svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-user"/></svg><span>Dashboard</span>
+        </a>
+      </nav>
+      <a href="#" class="ni out" id="logoutBtn">
+        <svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-logout"/></svg><span>Logout</span>
+      </a>
+    </aside>
 
-      <div class="profile-card">
-        <h3>Reservasi yang Ditugaskan</h3>
+    <main class="main">
+      <div>
+        <span class="chip">Dashboard Psikolog</span>
+        <h1 class="h mt-16">Halo, <span id="psyName">Psikolog</span></h1>
+        <p class="sub mt-8">Kelola reservasi dan jadwal konsultasi milikmu.</p>
+      </div>
+
+      <div class="card card-col">
+        <p class="lbl">Reservasi yang Ditugaskan</p>
         <div id="psyReservations"><p class="sub">Memuat...</p></div>
       </div>
-    </div>
-  </section>
+
+      <div class="card card-col" style="margin-top:0;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap;">
+          <h3 class="h-sm">Kelola Jadwal Saya</h3>
+          <button type="button" class="btn btn-primary btn-sm" id="openAddSch">Tambah Jadwal</button>
+        </div>
+        <div id="mySchedules" class="grid grid-220"><p class="sub">Memuat jadwal...</p></div>
+
+        <div id="addSchForm" style="display:none;margin-top:16px;padding:20px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--bg-card);">
+          <h3 class="h-sm mb-8">Tambah Jadwal Baru</h3>
+          <form id="schForm">
+            <div class="inp">
+              <label>Hari Offset (1 = besok, 2 = lusa, dst.)</label>
+              <input type="number" id="schDayOffset" class="form-input" required min="0" max="30" placeholder="1" />
+            </div>
+
+            <div class="inp">
+              <label>Tanggal (opsional)</label>
+              <input type="date" id="schDate" class="form-input" />
+            </div>
+
+            <div class="inp">
+              <label>Waktu Mulai</label>
+              <input type="time" id="schStartTime" class="form-input" required />
+            </div>
+
+            <div class="inp">
+              <label>Waktu Selesai</label>
+              <input type="time" id="schEndTime" class="form-input" required />
+            </div>
+
+            <div class="inp">
+              <label>Status</label>
+              <select id="schStatus" class="form-input" required>
+                <option value="available">Tersedia</option>
+                <option value="blocked">Kosong</option>
+              </select>
+            </div>
+
+            <p id="schErr" class="err"></p>
+            <div style="display:flex;gap:12px;margin-top:16px;">
+              <button type="submit" class="btn btn-primary">Simpan</button>
+              <button type="button" class="btn btn-secondary" id="cancelSch">Batal</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
 
   <script src="../js/main.js"></script>
   <script src="../js/api.js"></script>
