@@ -435,12 +435,12 @@ frontend/
 
 ### Backend & Database
 - [ ] **Mood tracking ke backend:** tabel `mood_logs` di database belum terpakai. Saat ini mood hanya tersimpan di localStorage browser dan tidak terintegrasi dengan API. Belum ada endpoint CRUD mood.
-- [ ] **Grafik tren mood:** belum ada visualisasi tren mood (mis. 7/30 hari) di dashboard/halaman mood.
+- [x] **Grafik tren mood:** sudah ada grafik batang tren mood 7/30 hari di halaman mood. Detail di Fase 12.
 - [ ] **Email notifikasi:** kode Nodemailer sudah terpasang, tetapi `SMTP_HOST=smtp.example.com` (placeholder) sehingga email tidak benar-benar terkirim. Perlu isi kredensial SMTP asli di `.env`. (Akan aktif setelah `.env` diisi.)
 
 ### Psikolog
 - [x] **Ringkasan asesmen klien (US-P03):** psikolog bisa melihat ringkasan asesmen klien yang melakukan reservasi dengan dirinya. Endpoint `GET /psychologists/me/reservations` menyertakan `client_id` + `summary_text` (ringkasan terbaru) per reservasi; isolasi via `WHERE r.psychologist_id = ?`. Dashboard psikolog menampilkan tombol "Lihat Skrining" per reservasi.
-- [ ] **Perbarui status konsultasi (US-P04):** belum ada endpoint/UI untuk mengubah status reservasi (mis. `confirmed -> completed`).
+- [x] **Perbarui status konsultasi (US-P04):** endpoint `PATCH /api/reservations/:id/status` + tombol di dashboard psikolog. Detail di Fase 11.
 - [ ] **Dashboard psikolog lebih lengkap:** saat ini hanya daftar reservasi; belum ada tampilan jadwal, detail reservasi, atau kontrol status.
 
 ### Admin
@@ -457,6 +457,86 @@ frontend/
 
 ### Layanan Tes
 - [ ] **Sistem pengerjaan & perhitungan tes:** halaman Layanan Tes masih placeholder; MBTI, tes kecerdasan, dan tes tingkat stres belum diimplementasikan.
+
+---
+
+## Fase 11 — Update Status Reservasi (US-P04) ✅
+
+**Status:** Selesai.
+
+### Apa yang dikerjakan
+Pskikolog pemilik reservasi (atau admin) kini dapat **mengubah status konsultasi** reservasi (mis. `pending -> confirmed -> completed`), dengan validasi transisi status dan proteksi hak akses di backend. Slot jadwal otomatis kembali `available` saat reservasi dibatalkan melalui alur ini. Email notifikasi dikirim saat status berubah.
+
+### Fitur & Alur
+```
+PATCH /api/reservations/:id/status  {status: "confirmed"}
+  → authMiddleware (login) → controller:
+      • cek reservasi ada (404)
+      • otorisasi: admin ATAU psikolog pemilik (403 jika bukan)
+      • validasi status valid (400) + transisi diizinkan (400)
+      • update status; jika "cancelled" → schedules.status = 'available'
+      • kirim email notifikasi (async, aman)
+```
+
+### Transisi Status yang Diizinkan
+| Status awal | Dapat diubah menjadi |
+|---|---|
+| `pending` | `confirmed`, `completed`, `cancelled` |
+| `confirmed` | `completed`, `cancelled` |
+| `completed` | – (terminal) |
+| `cancelled` | – (terminal) |
+
+### File yang diubah/dihasilkan
+- `backend/controllers/reservationController.js` — controller `updateReservationStatus` + konstanta `STATUS_TRANSITIONS`; export diperbarui.
+- `backend/routes/reservations.js` — route baru `PATCH /:id/status` (auth).
+- `frontend/js/psychologist-dashboard.js` — tiap kartu reservasi menampilkan tombol ubah status sesuai transisi yang diizinkan; logika render di-refactor ke fungsi `renderReservations` (menghilangkan duplikasi); event handler baru untuk tombol `.set-status`.
+
+### Verifikasi (aktual, via PowerShell + API)
+- Login psikolog `rina@mindspace.id` → fun.
+- `pending -> confirmed` → 200; `confirmed -> completed` → 200.
+- Status invalid `foo` → 400 `Status tidak valid.`
+- Transisi invalid `completed -> confirmed` → 400 `Status tidak dapat diubah dari 'completed' menjadi 'confirmed'.`
+- User biasa (bukan pemilik) mencoba ubah → 403 `Anda tidak berhak mengubah status reservasi ini.`
+- `cancelled` → slot jadwal kembali `available` (terverifikasi via `GET /reservations/schedules`).
+- Sintaks semua file backend & frontend lolos `node --check`.
+
+---
+
+## Fase 12 — Grafik Tren Mood ✅
+
+**Status:** Selesai.
+
+### Apa yang dikerjakan
+Menambahkan **visualisasi tren suasana hati** di halaman Mood Tracking. Grafik batang (SVG, vanilla JS) menampilkan nilai mood 1–5 untuk rentang **7 atau 30 hari terakhir**. Hari tanpa catatan ditampilkan sebagai batang abu-abu. Grafik diperbarui otomatis setelah menyimpan mood.
+
+### Fitur & Alur
+```
+halaman mood.html
+  → GET /api/mood (ambil hingga 30 log terakhir)
+  → renderTrend(): pilih rentang (7/30 hari) via tombol toggle
+      • mapping tanggal lokal (localDayKey) → nilai mood per hari
+      • gambar bar SVG: tinggi proporsional (nilai+1)/5
+      • hari kosong → bar 'empty' abu-abu
+      • tooltip (title) = emoji status + tanggal
+  → simpan mood (POST /mood) → fetch ulang → render ulang grafik
+```
+
+### Penanganan Timezone (penting)
+- API mengembalikan `logged_at` sebagai ISO UTC (mis. `2026-12-16T17:00:00.000Z` utk tanggal lokal 17 Des).
+- Fungsi baru **`localDayKey()`** mengonversi ISO → tanggal lokal (`YYYY-MM-DD`).
+- Tanpa konversi ini, deteksi "hari ini" & mapping grafik bergeser 1 hari.
+
+### File yang diubah/dihasilkan
+- `frontend/pages/mood.html` — kartu "Tren Mood" + toggle 7/30 hari.
+- `frontend/css/style.css` — gaya `.trend-chart`, `.trend-toggle`, `.trend-legend`, `.bar`, `.bar-label`, `.bar-value`.
+- `frontend/js/mood.js` — fungsi `moodBadge`, `renderTrend`, `refreshTrendButtons`, `localDayKey`; `renderMoodHistory` kini menerima data; init & `saveMood` memicu render ulang.
+
+### Verifikasi (aktual)
+- **API:** `GET /mood` → 12 log; `POST /mood` → upsert hari ini (200); nilai invalid (9) → 400 `Nilai mood harus antara 0-4.`
+- **Mapping 7 hari:** 7 bar ter-generate, semua punya data (0 empty) setelah data uji diisi.
+- **Mapping 30 hari:** 30 bar; hanya hari dengan catatan berisi (12 nilai non-null, semuanya dalam rentang 0–4).
+- **Render SVG:** 7 elemen `<rect>`, legend & `aria-label` ada; dibuat dari data API sungguhan (mock DOM).
+- **Sintaks:** `node --check` lolos. Timezone lokal `+07:00` dikonfirmasi konsisten dengan `logged_at` tersimpan.
 
 ---
 
