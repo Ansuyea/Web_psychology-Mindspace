@@ -20,10 +20,60 @@ document.addEventListener('DOMContentLoaded', async () => {
   const resBox = document.getElementById('psyReservations');
   try {
     const data = await apiFetch('/psychologists/me/reservations');
+    renderReservations(data);
+  } catch (err) {
+    resBox.innerHTML = `<p class="sub">Gagal memuat: ${esc(err.message)}</p>`;
+  }
+
+  resBox.addEventListener('click', async (e) => {
+    const summaryBtn = e.target.closest('.view-summary');
+    if (summaryBtn) {
+      const summary = summaryBtn.dataset.summary || '';
+      if (!summary) {
+        alert('Klien belum mengisi asesmen awal.');
+        return;
+      }
+      alert(`Ringkasan Asesmen Klien:\n\n${summary}\n\nCatatan: ringkasan ini bukan diagnosis dan tidak menggantikan pemeriksaan profesional.`);
+      return;
+    }
+
+    const statusBtn = e.target.closest('.set-status');
+    if (!statusBtn) return;
+    const id = statusBtn.dataset.id;
+    const status = statusBtn.dataset.status;
+    if (!confirm(`Ubah status reservasi #${id} menjadi '${status}'?`)) return;
+    try {
+      await apiFetch(`/reservations/${id}/status`, {
+        method: 'PATCH',
+        body: JSON.stringify({ status }),
+      });
+      alert('Status reservasi diperbarui.');
+      const data = await apiFetch('/psychologists/me/reservations');
+      renderReservations(data);
+    } catch (err) {
+      alert(err.message);
+    }
+  });
+
+  function renderReservations(data) {
     if (!data.reservations.length) {
       resBox.innerHTML = '<p class="sub">Belum ada reservasi.</p>';
-    } else {
-      resBox.innerHTML = data.reservations.map(r => `
+      return;
+    }
+    const STATUS_OPTIONS = {
+      pending: ['confirmed', 'completed', 'cancelled'],
+      confirmed: ['completed', 'cancelled'],
+      completed: [],
+      cancelled: [],
+    };
+    resBox.innerHTML = data.reservations.map(r => {
+      const opts = STATUS_OPTIONS[r.status] || [];
+      const statusControls = opts.length
+        ? `<div class="status-actions" style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
+             ${opts.map(s => `<button class="btn btn-secondary btn-sm set-status" data-id="${r.id}" data-status="${s}">${esc(s)}</button>`).join('')}
+           </div>`
+        : '';
+      return `
         <div class="hist-item">
           <div class="name">Klien: ${esc(r.client_name)}</div>
           <div class="meta">${esc(new Date(r.date).toLocaleDateString('id-ID'))} &middot; ${esc(r.start_time.slice(0,5))}-${esc(r.end_time.slice(0,5))}</div>
@@ -31,23 +81,11 @@ document.addEventListener('DOMContentLoaded', async () => {
           <button class="btn btn-secondary btn-sm view-summary" data-summary="${esc((r.summary_text || '').replace(/"/g, '&quot;'))}" style="margin-top:8px">
             ${r.summary_text ? 'Lihat Skrining' : 'Skrining Belum Tersedia'}
           </button>
+          ${statusControls}
         </div>
-      `).join('');
-    }
-  } catch (err) {
-    resBox.innerHTML = `<p class="sub">Gagal memuat: ${esc(err.message)}</p>`;
+      `;
+    }).join('');
   }
-
-  resBox.addEventListener('click', (e) => {
-    const btn = e.target.closest('.view-summary');
-    if (!btn) return;
-    const summary = btn.dataset.summary || '';
-    if (!summary) {
-      alert('Klien belum mengisi asesmen awal.');
-      return;
-    }
-    alert(`Ringkasan Asesmen Klien:\n\n${summary}\n\nCatatan: ringkasan ini bukan diagnosis dan tidak menggantikan pemeriksaan profesional.`);
-  });
 
   // ---------- Jadwal Saya ----------
   const schBox = document.getElementById('mySchedules');
