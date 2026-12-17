@@ -444,11 +444,11 @@ frontend/
 - [ ] **Dashboard psikolog lebih lengkap:** saat ini hanya daftar reservasi; belum ada tampilan jadwal, detail reservasi, atau kontrol status.
 
 ### Admin
-- [ ] **Manajemen Artikel (US-A05):** endpoint CRUD artikel sudah ada di backend, tetapi **belum ada UI admin** untuk mengelola artikel (buat/edit/hapus).
+- [ ] **Manajemen Artikel (US-A05):** artikel hanya memuat **link web eksternal** dan diisi **manual oleh developer** (via seed/DB), bukan dikelola melalui UI pada saat runtime. Karena itu tidak ada halaman admin maupun UI CRUD artikel.
 - [x] **Manajemen User & Role (US-A02):** CRUD akun & ubah role via halaman admin Akun. Detail di Fase 13.
 - [ ] **Manajemen Psikolog & Area Layanan (US-A03):** belum ada CRUD psikolog dan penghubungan area layanan.
 - [ ] **Manajemen Jadwal (US-A04):** belum ada CRUD jadwal/slot.
-- [ ] **Manajemen Asesmen (US-A06):** belum ada CRUD kategori, pertanyaan, dan pilihan jawaban.
+- [x] **Manajemen Asesmen (US-A06):** CRUD kategori, pertanyaan, dan pilihan jawaban via halaman admin Asesmen. Detail di Fase 15.
 - [ ] **Manajemen Reservasi (US-A07):** belum ada tampilan seluruh reservasi dan pengelolaan status oleh admin (saat ini hanya statistik).
 
 ### User
@@ -575,6 +575,44 @@ Admin kini dapat **mengelola akun pengguna**: melihat daftar, menambah akun baru
 - Proteksi diri: ubah role/hapus akun sendiri → 400.
 - RBAC: user akses `/admin/users` → 403.
 - Frontend (mock DOM): render daftar, event `change` → `PATCH /admin/users/:id/role`, tombol hapus tersedia; `node --check` lolos.
+
+---
+
+## Fase 15 — Manajemen Asesmen Admin (US-A06) ✅
+
+**Status:** Selesai.
+
+### Apa yang dikerjakan
+Menambahkan **UI + backend admin untuk mengelola asesmen awal**: kategori, pertanyaan, dan pilihan jawaban. Tiga tab terpisah di satu halaman admin.
+
+### Endpoint baru (semua dilindungi `authMiddleware` + `roleMiddleware('admin')`)
+| Method | Path | Fungsi |
+|---|---|---|
+| GET/POST | `/api/admin/assessment/categories` | Daftar / buat kategori |
+| PUT/DELETE | `/api/admin/assessment/categories/:id` | Ubah / hapus kategori |
+| GET/POST | `/api/admin/assessment/questions` | Daftar / buat pertanyaan |
+| PUT/DELETE | `/api/admin/assessment/questions/:id` | Ubah / hapus pertanyaan |
+| GET/POST | `/api/admin/assessment/options` | Daftar (filter `?questionId`) / buat opsi |
+| PUT/DELETE | `/api/admin/assessment/options/:id` | Ubah / hapus opsi |
+
+### Catatan skema
+- Menghapus kategori → `questions.category_id` menjadi `NULL` (`ON DELETE SET NULL`).
+- Menghapus pertanyaan → opsi jawabannya ikut terhapus (`ON DELETE CASCADE`).
+
+### File yang diubah/dihasilkan
+- `backend/controllers/assessmentAdminController.js` — **baru**: CRUD kategori, pertanyaan, opsi.
+- `backend/routes/admin.js` — route `/admin/assessment/*`.
+- `frontend/pages/admin-assessment.html` — **baru**: halaman dengan 3 tab (Kategori / Pertanyaan / Pilihan Jawaban).
+- `frontend/js/admin-assessment.js` — **baru**: render, form tambah/ubah per tab, pemilihan pertanyaan untuk opsi.
+- `frontend/css/style.css` — gaya `.tab-row` / `.tab-btn`.
+- `frontend/pages/admin-dashboard.html`, `admin-users.html`, `admin-psychologists.html`, `admin-service-areas.html`, `admin-schedules.html` — tambah item nav "Asesmen".
+
+### Verifikasi (aktual)
+- Kategori: `GET` → 7; `POST` → 201; `PUT` → 200; `DELETE` → 200.
+- Pertanyaan: `POST` → 201; `PUT` → 200; `DELETE` → 200; opsi terkait cascade terhapus (0 tersisa).
+- Opsi: `POST` (2 opsi) → 201; `GET ?questionId=` → 2 opsi; `PUT` → 200; `DELETE` → 200.
+- RBAC: user non-admin `GET/POST /admin/assessment/*` → 403; tanpa auth → 401.
+- Frontend (mock DOM): render daftar kategori & pertanyaan, dropdown kategori terisi, event pilih pertanyaan → `GET /admin/assessment/options?questionId=10`, daftar opsi + tombol ubah/hapus muncul; `node --check` lolos.
 
 ---
 

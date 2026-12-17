@@ -11,6 +11,11 @@ import {
 import {
   listUsers, createUser, updateUserRole, deleteUser,
 } from '../controllers/userAdminController.js';
+import {
+  listCategories, createCategory, updateCategory, deleteCategory,
+  listQuestions, createQuestion, updateQuestion, deleteQuestion,
+  listOptions, createOption, updateOption, deleteOption,
+} from '../controllers/assessmentAdminController.js';
 
 const router = Router();
 
@@ -39,5 +44,21 @@ router.get('/users', authMiddleware, roleMiddleware('admin'), listUsers);
 router.post('/users', authMiddleware, roleMiddleware('admin'), createUser);
 router.patch('/users/:id/role', authMiddleware, roleMiddleware('admin'), updateUserRole);
 router.delete('/users/:id', authMiddleware, roleMiddleware('admin'), deleteUser);
+
+// Assessment management (admin only)
+router.get('/assessment/categories', authMiddleware, roleMiddleware('admin'), listCategories);
+router.post('/assessment/categories', authMiddleware, roleMiddleware('admin'), createCategory);
+router.put('/assessment/categories/:id', authMiddleware, roleMiddleware('admin'), updateCategory);
+router.delete('/assessment/categories/:id', authMiddleware, roleMiddleware('admin'), deleteCategory);
+
+router.get('/assessment/questions', authMiddleware, roleMiddleware('admin'), listQuestions);
+router.post('/assessment/questions', authMiddleware, roleMiddleware('admin'), createQuestion);
+router.put('/assessment/questions/:id', authMiddleware, roleMiddleware('admin'), updateQuestion);
+router.delete('/assessment/questions/:id', authMiddleware, roleMiddleware('admin'), deleteQuestion);
+
+router.get('/assessment/options', authMiddleware, roleMiddleware('admin'), listOptions);
+router.post('/assessment/options', authMiddleware, roleMiddleware('admin'), createOption);
+router.put('/assessment/options/:id', authMiddleware, roleMiddleware('admin'), updateOption);
+router.delete('/assessment/options/:id', authMiddleware, roleMiddleware('admin'), deleteOption);
 
 export default router;

@@ -1100,6 +1100,11 @@ a.card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
 .trend-legend .lg { display: inline-flex; align-items: center; gap: 6px; }
 .trend-legend .swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
 
+/* Admin tabs */
+.tab-row { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+.tab-btn { padding: 8px 18px; font-size: 14px; }
+.tab-btn.on { background: var(--navy-primary); color: #fff; border-color: var(--navy-primary); }
+
 .status {
   display: inline-block;
   padding: 2px 12px;
