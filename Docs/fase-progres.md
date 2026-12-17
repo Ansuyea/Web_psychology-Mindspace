@@ -445,7 +445,7 @@ frontend/
 
 ### Admin
 - [ ] **Manajemen Artikel (US-A05):** endpoint CRUD artikel sudah ada di backend, tetapi **belum ada UI admin** untuk mengelola artikel (buat/edit/hapus).
-- [ ] **Manajemen User & Role (US-A02):** belum ada CRUD akun pengguna dan pengubahan role.
+- [x] **Manajemen User & Role (US-A02):** CRUD akun & ubah role via halaman admin Akun. Detail di Fase 13.
 - [ ] **Manajemen Psikolog & Area Layanan (US-A03):** belum ada CRUD psikolog dan penghubungan area layanan.
 - [ ] **Manajemen Jadwal (US-A04):** belum ada CRUD jadwal/slot.
 - [ ] **Manajemen Asesmen (US-A06):** belum ada CRUD kategori, pertanyaan, dan pilihan jawaban.
@@ -537,6 +537,44 @@ halaman mood.html
 - **Mapping 30 hari:** 30 bar; hanya hari dengan catatan berisi (12 nilai non-null, semuanya dalam rentang 0–4).
 - **Render SVG:** 7 elemen `<rect>`, legend & `aria-label` ada; dibuat dari data API sungguhan (mock DOM).
 - **Sintaks:** `node --check` lolos. Timezone lokal `+07:00` dikonfirmasi konsisten dengan `logged_at` tersimpan.
+
+---
+
+## Fase 13 — Manajemen User & Role (US-A02) ✅
+
+**Status:** Selesai.
+
+### Apa yang dikerjakan
+Admin kini dapat **mengelola akun pengguna**: melihat daftar, menambah akun baru, mengubah role (user / psikolog / admin), dan menghapus akun. Role diubah langsung dari dropdown di tiap kartu akun. Saat role diubah menjadi psikolog, profil `psychologists` dibuat otomatis; saat dipindah dari psikolog, profil dihapus.
+
+### Endpoint baru (semua dilindungi `authMiddleware` + `roleMiddleware('admin')`)
+| Method | Path | Fungsi |
+|---|---|---|
+| GET | `/api/admin/users` | Daftar akun + flag `is_psychologist_profile` |
+| POST | `/api/admin/users` | Buat akun (validasi + hash password + buat profil psikolog bila perlu) |
+| PATCH | `/api/admin/users/:id/role` | Ubah role (sinkronkan profil psikolog) |
+| DELETE | `/api/admin/users/:id` | Hapus akun |
+
+### Proteksi
+- Admin **tidak dapat** mengubah role / menghapus akun miliknya sendiri (400).
+- Role tidak valid → 400; email duplikat → 409.
+- RBAC: user non-admin akses `/admin/users` → 403.
+
+### File yang diubah/dihasilkan
+- `backend/controllers/userAdminController.js` — **baru**: `listUsers`, `createUser`, `updateUserRole`, `deleteUser`.
+- `backend/routes/admin.js` — route `/admin/users` (+ `/:id/role`, `/:id`).
+- `frontend/pages/admin-users.html` — **baru**: halaman kelola akun.
+- `frontend/js/admin-users.js` — **baru**: render daftar, form tambah, dropdown role, hapus.
+- `frontend/pages/admin-dashboard.html`, `admin-psychologists.html`, `admin-service-areas.html`, `admin-schedules.html` — tambah item nav "Akun".
+
+### Verifikasi (aktual)
+- `GET /admin/users` → 200, 14 akun + flag profil psikolog.
+- `POST /admin/users` → 201 (akun `uji@tes.com`); email duplikat → 409.
+- `PATCH /admin/users/:id/role` user→psychologist → profil `psychologists` dibuat (id 11); psychologist→user → profil dihapus; role invalid → 400.
+- `DELETE /admin/users/:id` → 200, akun hilang dari DB.
+- Proteksi diri: ubah role/hapus akun sendiri → 400.
+- RBAC: user akses `/admin/users` → 403.
+- Frontend (mock DOM): render daftar, event `change` → `PATCH /admin/users/:id/role`, tombol hapus tersedia; `node --check` lolos.
 
 ---
 

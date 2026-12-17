@@ -8,6 +8,9 @@ import {
   createSchedule as adminCreateSchedule, updateSchedule as adminUpdateSchedule,
   deleteSchedule as adminDeleteSchedule, resetPassword,
 } from '../controllers/psychologistAdminController.js';
+import {
+  listUsers, createUser, updateUserRole, deleteUser,
+} from '../controllers/userAdminController.js';
 
 const router = Router();
 
@@ -30,5 +33,11 @@ router.delete('/schedules/:id', authMiddleware, roleMiddleware('admin'), adminDe
 
 // Password reset (admin only)
 router.post('/reset-password/:userId', authMiddleware, roleMiddleware('admin'), resetPassword);
+
+// Users (admin only)
+router.get('/users', authMiddleware, roleMiddleware('admin'), listUsers);
+router.post('/users', authMiddleware, roleMiddleware('admin'), createUser);
+router.patch('/users/:id/role', authMiddleware, roleMiddleware('admin'), updateUserRole);
+router.delete('/users/:id', authMiddleware, roleMiddleware('admin'), deleteUser);
 
 export default router;
