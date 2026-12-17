@@ -170,4 +170,66 @@ const cancelReservation = async (req, res) => {
   }
 };
 
-export { getSchedules, createReservation, getMyReservations, cancelReservation };
+const STATUS_TRANSITIONS = {
+  pending: ['confirmed', 'completed', 'cancelled'],
+  confirmed: ['completed', 'cancelled'],
+  completed: [],
+  cancelled: [],
+};
+
+// Ubah status reservasi (psikolog pemilik / admin)
+const updateReservationStatus = async (req, res) => {
+  const { id } = req.params;
+  const { status } = req.body || {};
+  if (!status || !Object.prototype.hasOwnProperty.call(STATUS_TRANSITIONS, status)) {
+    return res.status(400).json({ message: 'Status tidak valid.' });
+  }
+
+  const connection = await pool.getConnection();
+  try {
+    await connection.beginTransaction();
+
+    const [rows] = await connection.query(
+      'SELECT id, user_id, schedule_id, psychologist_id, status FROM reservations WHERE id = ?',
+      [id]
+    );
+    if (!rows.length) {
+      await connection.rollback();
+      return res.status(404).json({ message: 'Reservasi tidak ditemukan.' });
+    }
+    const r = rows[0];
+
+    if (req.user.role !== 'admin') {
+      const [psy] = await connection.query(
+        'SELECT id FROM psychologists WHERE user_id = ?',
+        [req.user.id]
+      );
+      if (!psy.length || psy[0].id !== r.psychologist_id) {
+        await connection.rollback();
+        return res.status(403).json({ message: 'Anda tidak berhak mengubah status reservasi ini.' });
+      }
+    }
+
+    if (!STATUS_TRANSITIONS[r.status].includes(status)) {
+      await connection.rollback();
+      return res.status(400).json({ message: `Status tidak dapat diubah dari '${r.status}' menjadi '${status}'.` });
+    }
+
+    await connection.query('UPDATE reservations SET status = ? WHERE id = ?', [status, id]);
+    if (status === 'cancelled') {
+      await connection.query("UPDATE schedules SET status = 'available' WHERE id = ?", [r.schedule_id]);
+    }
+
+    await connection.commit();
+    notifyReservation(r.user_id, id, status);
+    res.json({ message: 'Status reservasi diperbarui.', status });
+  } catch (err) {
+    await connection.rollback().catch(() => {});
+    console.error(err);
+    res.status(500).json({ message: 'Terjadi kesalahan server.' });
+  } finally {
+    connection.release();
+  }
+};
+
+export { getSchedules, createReservation, getMyReservations, cancelReservation, updateReservationStatus };
