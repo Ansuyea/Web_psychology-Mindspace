@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { getPsychologists, getCategories, getMyReservations } from '../controllers/psychologistController.js';
+import { getPsychologists, getCategories, getMyReservations, getPsychologistDetail } from '../controllers/psychologistController.js';
 import {
   createSchedule as psyCreateSchedule, updateSchedule as psyUpdateSchedule,
   deleteSchedule as psyDeleteSchedule, getSchedulesByPsychologist,
@@ -21,5 +21,8 @@ router.get('/:id/schedules', authMiddleware, getSchedulesByPsychologist);
 router.post('/schedules', authMiddleware, roleMiddleware('psychologist', 'admin'), psyCreateSchedule);
 router.put('/schedules/:id', authMiddleware, roleMiddleware('psychologist', 'admin'), psyUpdateSchedule);
 router.delete('/schedules/:id', authMiddleware, roleMiddleware('psychologist', 'admin'), psyDeleteSchedule);
+
+// Detail psikolog (harus setelah route spesifik agar tidak bentrok)
+router.get('/:id', authMiddleware, getPsychologistDetail);
 
 export default router;

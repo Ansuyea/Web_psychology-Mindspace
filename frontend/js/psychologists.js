@@ -24,7 +24,10 @@ document.addEventListener('DOMContentLoaded', async () => {
         </div>
         <p class="sub sub-sm">${esc(p.bio) || 'Psikolog terverifikasi.'}</p>
         <div class="chips">${p.areas.map(a => `<span class="chip">${esc(a.name)}</span>`).join('')}</div>
-        <a href="reservation.html?psychologist_id=${p.id}" class="btn btn-primary btn-sm" style="align-self:flex-start">Lihat Jadwal</a>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+          <a href="psychologist-detail.html?id=${p.id}" class="btn btn-primary btn-sm">Lihat Profil</a>
+          <a href="reservation.html?psychologist_id=${p.id}" class="btn btn-secondary btn-sm">Lihat Jadwal</a>
+        </div>
       </div>
     `).join('');
 
