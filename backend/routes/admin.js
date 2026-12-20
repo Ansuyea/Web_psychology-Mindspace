@@ -16,6 +16,8 @@ import {
   listQuestions, createQuestion, updateQuestion, deleteQuestion,
   listOptions, createOption, updateOption, deleteOption,
 } from '../controllers/assessmentAdminController.js';
+import { listReservations } from '../controllers/reservationAdminController.js';
+import { updateReservationStatus } from '../controllers/reservationController.js';
 
 const router = Router();
 
@@ -60,5 +62,9 @@ router.get('/assessment/options', authMiddleware, roleMiddleware('admin'), listO
 router.post('/assessment/options', authMiddleware, roleMiddleware('admin'), createOption);
 router.put('/assessment/options/:id', authMiddleware, roleMiddleware('admin'), updateOption);
 router.delete('/assessment/options/:id', authMiddleware, roleMiddleware('admin'), deleteOption);
+
+// Reservations (admin only)
+router.get('/reservations', authMiddleware, roleMiddleware('admin'), listReservations);
+router.patch('/reservations/:id/status', authMiddleware, roleMiddleware('admin'), updateReservationStatus);
 
 export default router;

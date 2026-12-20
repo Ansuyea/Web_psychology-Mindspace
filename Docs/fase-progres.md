@@ -449,7 +449,7 @@ frontend/
 - [ ] **Manajemen Psikolog & Area Layanan (US-A03):** belum ada CRUD psikolog dan penghubungan area layanan.
 - [ ] **Manajemen Jadwal (US-A04):** belum ada CRUD jadwal/slot.
 - [x] **Manajemen Asesmen (US-A06):** CRUD kategori, pertanyaan, dan pilihan jawaban via halaman admin Asesmen. Detail di Fase 15.
-- [ ] **Manajemen Reservasi (US-A07):** belum ada tampilan seluruh reservasi dan pengelolaan status oleh admin (saat ini hanya statistik).
+- [x] **Manajemen Reservasi (US-A07):** halaman admin reservasi (daftar semua + filter + ubah status). Detail di Fase 16.
 
 ### User
 - [ ] **Detail artikel:** alur artikel saat ini membuka link eksternal langsung; belum ada halaman detail artikel internal.
@@ -613,6 +613,39 @@ Menambahkan **UI + backend admin untuk mengelola asesmen awal**: kategori, perta
 - Opsi: `POST` (2 opsi) → 201; `GET ?questionId=` → 2 opsi; `PUT` → 200; `DELETE` → 200.
 - RBAC: user non-admin `GET/POST /admin/assessment/*` → 403; tanpa auth → 401.
 - Frontend (mock DOM): render daftar kategori & pertanyaan, dropdown kategori terisi, event pilih pertanyaan → `GET /admin/assessment/options?questionId=10`, daftar opsi + tombol ubah/hapus muncul; `node --check` lolos.
+
+---
+
+## Fase 16 — Manajemen Reservasi Admin (US-A07) ✅
+
+**Status:** Selesai.
+
+### Apa yang dikerjakan
+Menambahkan **halaman admin untuk melihat & mengelola semua reservasi**. Sebelumnya admin hanya punya statistik; kini bisa melihat daftar lengkap reservasi (klien, psikolog, jadwal, status), memfilter berdasarkan status / pencarian, dan mengubah status konsultasi.
+
+### Endpoint baru (semua dilindungi `authMiddleware` + `roleMiddleware('admin')`)
+| Method | Path | Fungsi |
+|---|---|---|
+| GET | `/api/admin/reservations` | Daftar semua reservasi (filter `?status=`, `?q=`) |
+| PATCH | `/api/admin/reservations/:id/status` | Ubah status (reuse logika transisi dari Fase 11) |
+
+### Catatan
+- `updateReservationStatus` dari `reservationController.js` sudah mendukung admin (melompati cek psikolog pemilik) — di-reuse untuk route admin.
+- Transisi status tetap tervalidasi (pending → confirmed/completed/cancelled, dst.); `cancelled` mengembalikan slot ke `available`.
+- Endpoint `/api/admin/reservations` bersifat admin-only; psikolog tetap memakai `/api/psychologists/me/reservations` sendiri.
+
+### File yang diubah/dihasilkan
+- `backend/controllers/reservationAdminController.js` — **baru**: `listReservations` (JOIN klien + psikolog + jadwal, filter status/pencarian).
+- `backend/routes/admin.js` — route `/admin/reservations` + `/:id/status`.
+- `frontend/pages/admin-reservations.html` — **baru**: halaman kelola reservasi (daftar + filter + pencarian).
+- `frontend/js/admin-reservations.js` — **baru**: render daftar, filter status/pencarian, tombol ubah status.
+- `frontend/pages/admin-dashboard.html`, `admin-users.html`, `admin-psychologists.html`, `admin-service-areas.html`, `admin-schedules.html`, `admin-assessment.html` — tambah item nav "Reservasi".
+
+### Verifikasi (aktual)
+- `GET /admin/reservations` → 200 (2 reservasi); `?status=pending` → filter; `?q=rina` → cocok nama psikolog.
+- Admin `PATCH /admin/reservations/5/status` pending→confirmed→completed → 200; transisi invalid completed→confirmed → 400.
+- RBAC: user non-admin `GET` → 403; tanpa auth → 401; psikolog akses `/admin/*` → 403.
+- Frontend (mock DOM): render daftar 2 reservasi + badge status + tombol ubah; klik ubah → `PATCH /admin/reservations/5/status` dengan `{status:"confirmed"}`; `node --check` lolos.
 
 ---
 
