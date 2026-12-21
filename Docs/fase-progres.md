@@ -453,7 +453,7 @@ frontend/
 
 ### User
 - [ ] **Detail artikel:** alur artikel saat ini membuka link eksternal langsung; belum ada halaman detail artikel internal.
-- [ ] **Detail psikolog:** belum ada halaman profil/detail psikolog terpisah (saat ini daftar + tombol menuju reservasi).
+- [x] **Detail psikolog:** halaman `psychologist-detail.html` (profil, area layanan, jadwal tersedia) + link dari daftar. Detail di Fase 17.
 
 ### Layanan Tes
 - [ ] **Sistem pengerjaan & perhitungan tes:** halaman Layanan Tes masih placeholder; MBTI, tes kecerdasan, dan tes tingkat stres belum diimplementasikan.
@@ -646,6 +646,35 @@ Menambahkan **halaman admin untuk melihat & mengelola semua reservasi**. Sebelum
 - Admin `PATCH /admin/reservations/5/status` pending→confirmed→completed → 200; transisi invalid completed→confirmed → 400.
 - RBAC: user non-admin `GET` → 403; tanpa auth → 401; psikolog akses `/admin/*` → 403.
 - Frontend (mock DOM): render daftar 2 reservasi + badge status + tombol ubah; klik ubah → `PATCH /admin/reservations/5/status` dengan `{status:"confirmed"}`; `node --check` lolos.
+
+---
+
+## Fase 17 — Detail Profil Psikolog ✅
+
+**Status:** Selesai.
+
+### Apa yang dikerjakan
+Menambahkan **halaman profil/detail psikolog terpisah**. Sebelumnya daftar psikolog langsung menuju reservasi; kini pengguna bisa melihat profil lengkap (bio, kontak, lisensi, area layanan) dan jadwal tersedia sebelum memutuskan reservasi.
+
+### Endpoint baru
+| Method | Path | Akses | Keterangan |
+|---|---|---|
+| GET | `/api/psychologists/:id` | login | Detail psikolog (profil + area layanan + jadwal `available`) |
+
+> **Catatan routing:** route `GET /:id` ditaruh **setelah** route spesifik (`/categories`, `/me/reservations`, `/:id/schedules`) agar tidak bentrok. Endpoint `/:id/schedules` tetap khusus untuk psikolog pemilik/admin (403 untuk user) — karena itu halaman detail memakai jadwal yang disertakan di `GET /:id`.
+
+### File yang diubah/dihasilkan
+- `backend/controllers/psychologistController.js` — `getPsychologistDetail` (profil + area + jadwal available) + export.
+- `backend/routes/psychologists.js` — route `GET /:id`.
+- `frontend/pages/psychologist-detail.html` — **baru**: halaman detail (judul, lisensi, profil, jadwal tersedia).
+- `frontend/js/psychologist-detail.js` — **baru**: ambil `?id=`, render profil & jadwal, tombol reservasi.
+- `frontend/js/psychologists.js` — kartu daftar kini menampilkan tombol **"Lihat Profil"** (ke `psychologist-detail.html?id=...`) + "Lihat Jadwal".
+
+### Verifikasi (aktual)
+- `GET /psychologists/1` → 200: nama, email, telepon, `licenseNo=PSI-001`, bio, 4 area layanan, 3 jadwal available.
+- `GET /psychologists/999` → 404 `Psikolog tidak ditemukan.`
+- Route lama tidak rusak: `GET /psychologists/categories` → 200; `GET /psychologists/1/schedules` → 403 (perilaku existing untuk user).
+- Frontend (mock DOM): judul profil benar, profil render bio + area layanan + tombol "Buat Reservasi", jadwal render slot + "Pilih Slot"; `node --check` lolos.
 
 ---
 

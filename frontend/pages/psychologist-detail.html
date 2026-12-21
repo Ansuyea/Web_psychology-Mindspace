@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detail Psikolog — MindSpace</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <div class="stars-layer" aria-hidden="true">
+      <img src="../assets/picture/white-stars.png" alt="" class="star star-1" />
+      <img src="../assets/picture/yellow-stars.png" alt="" class="star star-2" />
+      <img src="../assets/picture/yellow-stars.png" alt="" class="star star-3" />
+      <img src="../assets/picture/white-stars.png" alt="" class="star star-4" />
+    </div>
+
+    <header class="site-header">
+      <div class="header-top">
+        <a href="../index.html" class="brand-logo" aria-label="MindSpace Home">
+          <img src="../assets/picture/logo.png" alt="MindSpace Logo" />
+        </a>
+        <div class="auth-actions">
+          <a href="login.html" class="btn-login">Log In</a>
+          <a href="register.html" class="btn btn-primary btn-sm">Get Started</a>
+        </div>
+      </div>
+      <nav class="main-nav" aria-label="Navigasi Utama">
+        <ul class="nav-list">
+          <li><a href="../index.html#pick-a-card" class="nav-link">How It Works</a></li>
+          <li><a href="../index.html#nebula-companion" class="nav-link">Features</a></li>
+          <li><a href="articles.html" class="nav-link">Articles</a></li>
+          <li><a href="../index.html#explore-discover" class="nav-link">Explore</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="i-user" viewBox="0 0 24 24">
+        <circle cx="12" cy="8" r="4"></circle>
+        <path d="M4 20c1-4 4-6 8-6s7 2 8 6"></path>
+      </symbol>
+    </svg>
+
+    <main class="auth-container" style="flex-direction:column;gap:24px;align-items:stretch;max-width:880px;margin:0 auto;width:100%">
+      <div>
+        <span class="chip">Detail Psikolog</span>
+        <h1 class="h mt-16" id="psyTitle">Memuat...</h1>
+        <p class="sub mt-8" id="psyLicense"></p>
+      </div>
+
+      <div class="card card-col" id="psyProfile">
+        <p class="sub">Memuat...</p>
+      </div>
+
+      <div class="card card-col">
+        <h3 class="h-sm mb-8">Jadwal Tersedia</h3>
+        <div id="psySchedules" class="grid grid-220"><p class="sub">Memuat...</p></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/guard.js"></script>
+  <script src="../js/psychologist-detail.js"></script>
+</body>
+</html>

@@ -129,4 +129,53 @@ const getMyReservations = async (req, res) => {
   }
 };
 
-export { getPsychologists, getCategories, getMyReservations };
+const getPsychologistDetail = async (req, res) => {
+  const { id } = req.params;
+  try {
+    const [psy] = await pool.query(
+      `SELECT p.id, p.user_id AS userId, u.name, u.email, u.phone, p.bio, p.license_no
+       FROM psychologists p
+       JOIN users u ON u.id = p.user_id
+       WHERE p.id = ?`,
+      [id]
+    );
+    if (!psy.length) return res.status(404).json({ message: 'Psikolog tidak ditemukan.' });
+
+    const [areaLinks] = await pool.query(
+      `SELECT sa.id, sa.name
+       FROM psychologist_service_areas psa
+       JOIN service_areas sa ON sa.id = psa.service_area_id
+       WHERE psa.psychologist_id = ?
+       ORDER BY sa.name`,
+      [id]
+    );
+
+    const [schedules] = await pool.query(
+      `SELECT id, DATE_ADD(CURDATE(), INTERVAL day_offset DAY) AS date,
+              start_time, end_time, status
+       FROM schedules
+       WHERE psychologist_id = ? AND status = 'available' AND day_offset >= 0
+       ORDER BY day_offset, start_time`,
+      [id]
+    );
+
+    res.json({
+      psychologist: {
+        id: psy[0].id,
+        userId: psy[0].userId,
+        name: psy[0].name,
+        email: psy[0].email,
+        phone: psy[0].phone,
+        bio: psy[0].bio,
+        licenseNo: psy[0].license_no,
+        areas: areaLinks,
+      },
+      schedules,
+    });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Terjadi kesalahan server.' });
+  }
+};
+
+export { getPsychologists, getCategories, getMyReservations, getPsychologistDetail };
