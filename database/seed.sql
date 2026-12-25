@@ -173,6 +173,18 @@ INSERT INTO articles (category_id, title, url, source_name, author) VALUES
   (2, 'Tidur yang Cukup dan Mood', 'https://www.sleepfoundation.org/mental-health', 'Sleep Foundation', 'Redaksi MindSpace'),
   (3, 'Bicara dengan Orang Tua soal Ekspektasi', 'https://www.verywellmind.com/how-to-talk-to-your-parents-5220012', 'Verywell Mind', 'Redaksi MindSpace');
 
+-- Jadwal lengkap 7 hari untuk Dr. Rina (id 1) dan Andi (id 2)
+INSERT INTO schedules (psychologist_id, day_offset, start_time, end_time, status) VALUES
+  -- Dr. Rina: hari ke-6 dan ke-7 (sudah punya 1-5)
+  (1, 6, '09:00', '10:00', 'available'),
+  (1, 6, '14:00', '15:00', 'available'),
+  (1, 7, '10:00', '11:00', 'available'),
+  (1, 7, '15:00', '16:00', 'available'),
+  -- Andi: hari ke-7 (sudah punya 1-6)
+  (2, 7, '09:00', '10:00', 'available'),
+  (2, 7, '13:00', '14:00', 'available');
+
+
 -- ============================================================
 -- TAMBAHAN: 7 Psikolog Baru + Service Areas + Jadwal
 -- ============================================================

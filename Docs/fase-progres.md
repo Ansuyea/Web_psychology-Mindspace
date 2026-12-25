@@ -435,28 +435,246 @@ frontend/
 
 ### Backend & Database
 - [ ] **Mood tracking ke backend:** tabel `mood_logs` di database belum terpakai. Saat ini mood hanya tersimpan di localStorage browser dan tidak terintegrasi dengan API. Belum ada endpoint CRUD mood.
-- [ ] **Grafik tren mood:** belum ada visualisasi tren mood (mis. 7/30 hari) di dashboard/halaman mood.
+- [x] **Grafik tren mood:** sudah ada grafik batang tren mood 7/30 hari di halaman mood. Detail di Fase 12.
 - [ ] **Email notifikasi:** kode Nodemailer sudah terpasang, tetapi `SMTP_HOST=smtp.example.com` (placeholder) sehingga email tidak benar-benar terkirim. Perlu isi kredensial SMTP asli di `.env`. (Akan aktif setelah `.env` diisi.)
 
 ### Psikolog
 - [x] **Ringkasan asesmen klien (US-P03):** psikolog bisa melihat ringkasan asesmen klien yang melakukan reservasi dengan dirinya. Endpoint `GET /psychologists/me/reservations` menyertakan `client_id` + `summary_text` (ringkasan terbaru) per reservasi; isolasi via `WHERE r.psychologist_id = ?`. Dashboard psikolog menampilkan tombol "Lihat Skrining" per reservasi.
-- [ ] **Perbarui status konsultasi (US-P04):** belum ada endpoint/UI untuk mengubah status reservasi (mis. `confirmed -> completed`).
+- [x] **Perbarui status konsultasi (US-P04):** endpoint `PATCH /api/reservations/:id/status` + tombol di dashboard psikolog. Detail di Fase 11.
 - [ ] **Dashboard psikolog lebih lengkap:** saat ini hanya daftar reservasi; belum ada tampilan jadwal, detail reservasi, atau kontrol status.
 
 ### Admin
-- [ ] **Manajemen Artikel (US-A05):** endpoint CRUD artikel sudah ada di backend, tetapi **belum ada UI admin** untuk mengelola artikel (buat/edit/hapus).
-- [ ] **Manajemen User & Role (US-A02):** belum ada CRUD akun pengguna dan pengubahan role.
+- [ ] **Manajemen Artikel (US-A05):** artikel hanya memuat **link web eksternal** dan diisi **manual oleh developer** (via seed/DB), bukan dikelola melalui UI pada saat runtime. Karena itu tidak ada halaman admin maupun UI CRUD artikel.
+- [x] **Manajemen User & Role (US-A02):** CRUD akun & ubah role via halaman admin Akun. Detail di Fase 13.
 - [ ] **Manajemen Psikolog & Area Layanan (US-A03):** belum ada CRUD psikolog dan penghubungan area layanan.
 - [ ] **Manajemen Jadwal (US-A04):** belum ada CRUD jadwal/slot.
-- [ ] **Manajemen Asesmen (US-A06):** belum ada CRUD kategori, pertanyaan, dan pilihan jawaban.
-- [ ] **Manajemen Reservasi (US-A07):** belum ada tampilan seluruh reservasi dan pengelolaan status oleh admin (saat ini hanya statistik).
+- [x] **Manajemen Asesmen (US-A06):** CRUD kategori, pertanyaan, dan pilihan jawaban via halaman admin Asesmen. Detail di Fase 15.
+- [x] **Manajemen Reservasi (US-A07):** halaman admin reservasi (daftar semua + filter + ubah status). Detail di Fase 16.
 
 ### User
 - [ ] **Detail artikel:** alur artikel saat ini membuka link eksternal langsung; belum ada halaman detail artikel internal.
-- [ ] **Detail psikolog:** belum ada halaman profil/detail psikolog terpisah (saat ini daftar + tombol menuju reservasi).
+- [x] **Detail psikolog:** halaman `psychologist-detail.html` (profil, area layanan, jadwal tersedia) + link dari daftar. Detail di Fase 17.
 
 ### Layanan Tes
 - [ ] **Sistem pengerjaan & perhitungan tes:** halaman Layanan Tes masih placeholder; MBTI, tes kecerdasan, dan tes tingkat stres belum diimplementasikan.
+
+---
+
+## Fase 11 — Update Status Reservasi (US-P04) ✅
+
+**Status:** Selesai.
+
+### Apa yang dikerjakan
+Pskikolog pemilik reservasi (atau admin) kini dapat **mengubah status konsultasi** reservasi (mis. `pending -> confirmed -> completed`), dengan validasi transisi status dan proteksi hak akses di backend. Slot jadwal otomatis kembali `available` saat reservasi dibatalkan melalui alur ini. Email notifikasi dikirim saat status berubah.
+
+### Fitur & Alur
+```
+PATCH /api/reservations/:id/status  {status: "confirmed"}
+  → authMiddleware (login) → controller:
+      • cek reservasi ada (404)
+      • otorisasi: admin ATAU psikolog pemilik (403 jika bukan)
+      • validasi status valid (400) + transisi diizinkan (400)
+      • update status; jika "cancelled" → schedules.status = 'available'
+      • kirim email notifikasi (async, aman)
+```
+
+### Transisi Status yang Diizinkan
+| Status awal | Dapat diubah menjadi |
+|---|---|
+| `pending` | `confirmed`, `completed`, `cancelled` |
+| `confirmed` | `completed`, `cancelled` |
+| `completed` | – (terminal) |
+| `cancelled` | – (terminal) |
+
+### File yang diubah/dihasilkan
+- `backend/controllers/reservationController.js` — controller `updateReservationStatus` + konstanta `STATUS_TRANSITIONS`; export diperbarui.
+- `backend/routes/reservations.js` — route baru `PATCH /:id/status` (auth).
+- `frontend/js/psychologist-dashboard.js` — tiap kartu reservasi menampilkan tombol ubah status sesuai transisi yang diizinkan; logika render di-refactor ke fungsi `renderReservations` (menghilangkan duplikasi); event handler baru untuk tombol `.set-status`.
+
+### Verifikasi (aktual, via PowerShell + API)
+- Login psikolog `rina@mindspace.id` → fun.
+- `pending -> confirmed` → 200; `confirmed -> completed` → 200.
+- Status invalid `foo` → 400 `Status tidak valid.`
+- Transisi invalid `completed -> confirmed` → 400 `Status tidak dapat diubah dari 'completed' menjadi 'confirmed'.`
+- User biasa (bukan pemilik) mencoba ubah → 403 `Anda tidak berhak mengubah status reservasi ini.`
+- `cancelled` → slot jadwal kembali `available` (terverifikasi via `GET /reservations/schedules`).
+- Sintaks semua file backend & frontend lolos `node --check`.
+
+---
+
+## Fase 12 — Grafik Tren Mood ✅
+
+**Status:** Selesai.
+
+### Apa yang dikerjakan
+Menambahkan **visualisasi tren suasana hati** di halaman Mood Tracking. Grafik batang (SVG, vanilla JS) menampilkan nilai mood 1–5 untuk rentang **7 atau 30 hari terakhir**. Hari tanpa catatan ditampilkan sebagai batang abu-abu. Grafik diperbarui otomatis setelah menyimpan mood.
+
+### Fitur & Alur
+```
+halaman mood.html
+  → GET /api/mood (ambil hingga 30 log terakhir)
+  → renderTrend(): pilih rentang (7/30 hari) via tombol toggle
+      • mapping tanggal lokal (localDayKey) → nilai mood per hari
+      • gambar bar SVG: tinggi proporsional (nilai+1)/5
+      • hari kosong → bar 'empty' abu-abu
+      • tooltip (title) = emoji status + tanggal
+  → simpan mood (POST /mood) → fetch ulang → render ulang grafik
+```
+
+### Penanganan Timezone (penting)
+- API mengembalikan `logged_at` sebagai ISO UTC (mis. `2026-12-16T17:00:00.000Z` utk tanggal lokal 17 Des).
+- Fungsi baru **`localDayKey()`** mengonversi ISO → tanggal lokal (`YYYY-MM-DD`).
+- Tanpa konversi ini, deteksi "hari ini" & mapping grafik bergeser 1 hari.
+
+### File yang diubah/dihasilkan
+- `frontend/pages/mood.html` — kartu "Tren Mood" + toggle 7/30 hari.
+- `frontend/css/style.css` — gaya `.trend-chart`, `.trend-toggle`, `.trend-legend`, `.bar`, `.bar-label`, `.bar-value`.
+- `frontend/js/mood.js` — fungsi `moodBadge`, `renderTrend`, `refreshTrendButtons`, `localDayKey`; `renderMoodHistory` kini menerima data; init & `saveMood` memicu render ulang.
+
+### Verifikasi (aktual)
+- **API:** `GET /mood` → 12 log; `POST /mood` → upsert hari ini (200); nilai invalid (9) → 400 `Nilai mood harus antara 0-4.`
+- **Mapping 7 hari:** 7 bar ter-generate, semua punya data (0 empty) setelah data uji diisi.
+- **Mapping 30 hari:** 30 bar; hanya hari dengan catatan berisi (12 nilai non-null, semuanya dalam rentang 0–4).
+- **Render SVG:** 7 elemen `<rect>`, legend & `aria-label` ada; dibuat dari data API sungguhan (mock DOM).
+- **Sintaks:** `node --check` lolos. Timezone lokal `+07:00` dikonfirmasi konsisten dengan `logged_at` tersimpan.
+
+---
+
+## Fase 13 — Manajemen User & Role (US-A02) ✅
+
+**Status:** Selesai.
+
+### Apa yang dikerjakan
+Admin kini dapat **mengelola akun pengguna**: melihat daftar, menambah akun baru, mengubah role (user / psikolog / admin), dan menghapus akun. Role diubah langsung dari dropdown di tiap kartu akun. Saat role diubah menjadi psikolog, profil `psychologists` dibuat otomatis; saat dipindah dari psikolog, profil dihapus.
+
+### Endpoint baru (semua dilindungi `authMiddleware` + `roleMiddleware('admin')`)
+| Method | Path | Fungsi |
+|---|---|---|
+| GET | `/api/admin/users` | Daftar akun + flag `is_psychologist_profile` |
+| POST | `/api/admin/users` | Buat akun (validasi + hash password + buat profil psikolog bila perlu) |
+| PATCH | `/api/admin/users/:id/role` | Ubah role (sinkronkan profil psikolog) |
+| DELETE | `/api/admin/users/:id` | Hapus akun |
+
+### Proteksi
+- Admin **tidak dapat** mengubah role / menghapus akun miliknya sendiri (400).
+- Role tidak valid → 400; email duplikat → 409.
+- RBAC: user non-admin akses `/admin/users` → 403.
+
+### File yang diubah/dihasilkan
+- `backend/controllers/userAdminController.js` — **baru**: `listUsers`, `createUser`, `updateUserRole`, `deleteUser`.
+- `backend/routes/admin.js` — route `/admin/users` (+ `/:id/role`, `/:id`).
+- `frontend/pages/admin-users.html` — **baru**: halaman kelola akun.
+- `frontend/js/admin-users.js` — **baru**: render daftar, form tambah, dropdown role, hapus.
+- `frontend/pages/admin-dashboard.html`, `admin-psychologists.html`, `admin-service-areas.html`, `admin-schedules.html` — tambah item nav "Akun".
+
+### Verifikasi (aktual)
+- `GET /admin/users` → 200, 14 akun + flag profil psikolog.
+- `POST /admin/users` → 201 (akun `uji@tes.com`); email duplikat → 409.
+- `PATCH /admin/users/:id/role` user→psychologist → profil `psychologists` dibuat (id 11); psychologist→user → profil dihapus; role invalid → 400.
+- `DELETE /admin/users/:id` → 200, akun hilang dari DB.
+- Proteksi diri: ubah role/hapus akun sendiri → 400.
+- RBAC: user akses `/admin/users` → 403.
+- Frontend (mock DOM): render daftar, event `change` → `PATCH /admin/users/:id/role`, tombol hapus tersedia; `node --check` lolos.
+
+---
+
+## Fase 15 — Manajemen Asesmen Admin (US-A06) ✅
+
+**Status:** Selesai.
+
+### Apa yang dikerjakan
+Menambahkan **UI + backend admin untuk mengelola asesmen awal**: kategori, pertanyaan, dan pilihan jawaban. Tiga tab terpisah di satu halaman admin.
+
+### Endpoint baru (semua dilindungi `authMiddleware` + `roleMiddleware('admin')`)
+| Method | Path | Fungsi |
+|---|---|---|
+| GET/POST | `/api/admin/assessment/categories` | Daftar / buat kategori |
+| PUT/DELETE | `/api/admin/assessment/categories/:id` | Ubah / hapus kategori |
+| GET/POST | `/api/admin/assessment/questions` | Daftar / buat pertanyaan |
+| PUT/DELETE | `/api/admin/assessment/questions/:id` | Ubah / hapus pertanyaan |
+| GET/POST | `/api/admin/assessment/options` | Daftar (filter `?questionId`) / buat opsi |
+| PUT/DELETE | `/api/admin/assessment/options/:id` | Ubah / hapus opsi |
+
+### Catatan skema
+- Menghapus kategori → `questions.category_id` menjadi `NULL` (`ON DELETE SET NULL`).
+- Menghapus pertanyaan → opsi jawabannya ikut terhapus (`ON DELETE CASCADE`).
+
+### File yang diubah/dihasilkan
+- `backend/controllers/assessmentAdminController.js` — **baru**: CRUD kategori, pertanyaan, opsi.
+- `backend/routes/admin.js` — route `/admin/assessment/*`.
+- `frontend/pages/admin-assessment.html` — **baru**: halaman dengan 3 tab (Kategori / Pertanyaan / Pilihan Jawaban).
+- `frontend/js/admin-assessment.js` — **baru**: render, form tambah/ubah per tab, pemilihan pertanyaan untuk opsi.
+- `frontend/css/style.css` — gaya `.tab-row` / `.tab-btn`.
+- `frontend/pages/admin-dashboard.html`, `admin-users.html`, `admin-psychologists.html`, `admin-service-areas.html`, `admin-schedules.html` — tambah item nav "Asesmen".
+
+### Verifikasi (aktual)
+- Kategori: `GET` → 7; `POST` → 201; `PUT` → 200; `DELETE` → 200.
+- Pertanyaan: `POST` → 201; `PUT` → 200; `DELETE` → 200; opsi terkait cascade terhapus (0 tersisa).
+- Opsi: `POST` (2 opsi) → 201; `GET ?questionId=` → 2 opsi; `PUT` → 200; `DELETE` → 200.
+- RBAC: user non-admin `GET/POST /admin/assessment/*` → 403; tanpa auth → 401.
+- Frontend (mock DOM): render daftar kategori & pertanyaan, dropdown kategori terisi, event pilih pertanyaan → `GET /admin/assessment/options?questionId=10`, daftar opsi + tombol ubah/hapus muncul; `node --check` lolos.
+
+---
+
+## Fase 16 — Manajemen Reservasi Admin (US-A07) ✅
+
+**Status:** Selesai.
+
+### Apa yang dikerjakan
+Menambahkan **halaman admin untuk melihat & mengelola semua reservasi**. Sebelumnya admin hanya punya statistik; kini bisa melihat daftar lengkap reservasi (klien, psikolog, jadwal, status), memfilter berdasarkan status / pencarian, dan mengubah status konsultasi.
+
+### Endpoint baru (semua dilindungi `authMiddleware` + `roleMiddleware('admin')`)
+| Method | Path | Fungsi |
+|---|---|---|
+| GET | `/api/admin/reservations` | Daftar semua reservasi (filter `?status=`, `?q=`) |
+| PATCH | `/api/admin/reservations/:id/status` | Ubah status (reuse logika transisi dari Fase 11) |
+
+### Catatan
+- `updateReservationStatus` dari `reservationController.js` sudah mendukung admin (melompati cek psikolog pemilik) — di-reuse untuk route admin.
+- Transisi status tetap tervalidasi (pending → confirmed/completed/cancelled, dst.); `cancelled` mengembalikan slot ke `available`.
+- Endpoint `/api/admin/reservations` bersifat admin-only; psikolog tetap memakai `/api/psychologists/me/reservations` sendiri.
+
+### File yang diubah/dihasilkan
+- `backend/controllers/reservationAdminController.js` — **baru**: `listReservations` (JOIN klien + psikolog + jadwal, filter status/pencarian).
+- `backend/routes/admin.js` — route `/admin/reservations` + `/:id/status`.
+- `frontend/pages/admin-reservations.html` — **baru**: halaman kelola reservasi (daftar + filter + pencarian).
+- `frontend/js/admin-reservations.js` — **baru**: render daftar, filter status/pencarian, tombol ubah status.
+- `frontend/pages/admin-dashboard.html`, `admin-users.html`, `admin-psychologists.html`, `admin-service-areas.html`, `admin-schedules.html`, `admin-assessment.html` — tambah item nav "Reservasi".
+
+### Verifikasi (aktual)
+- `GET /admin/reservations` → 200 (2 reservasi); `?status=pending` → filter; `?q=rina` → cocok nama psikolog.
+- Admin `PATCH /admin/reservations/5/status` pending→confirmed→completed → 200; transisi invalid completed→confirmed → 400.
+- RBAC: user non-admin `GET` → 403; tanpa auth → 401; psikolog akses `/admin/*` → 403.
+- Frontend (mock DOM): render daftar 2 reservasi + badge status + tombol ubah; klik ubah → `PATCH /admin/reservations/5/status` dengan `{status:"confirmed"}`; `node --check` lolos.
+
+---
+
+## Fase 17 — Detail Profil Psikolog ✅
+
+**Status:** Selesai.
+
+### Apa yang dikerjakan
+Menambahkan **halaman profil/detail psikolog terpisah**. Sebelumnya daftar psikolog langsung menuju reservasi; kini pengguna bisa melihat profil lengkap (bio, kontak, lisensi, area layanan) dan jadwal tersedia sebelum memutuskan reservasi.
+
+### Endpoint baru
+| Method | Path | Akses | Keterangan |
+|---|---|---|
+| GET | `/api/psychologists/:id` | login | Detail psikolog (profil + area layanan + jadwal `available`) |
+
+> **Catatan routing:** route `GET /:id` ditaruh **setelah** route spesifik (`/categories`, `/me/reservations`, `/:id/schedules`) agar tidak bentrok. Endpoint `/:id/schedules` tetap khusus untuk psikolog pemilik/admin (403 untuk user) — karena itu halaman detail memakai jadwal yang disertakan di `GET /:id`.
+
+### File yang diubah/dihasilkan
+- `backend/controllers/psychologistController.js` — `getPsychologistDetail` (profil + area + jadwal available) + export.
+- `backend/routes/psychologists.js` — route `GET /:id`.
+- `frontend/pages/psychologist-detail.html` — **baru**: halaman detail (judul, lisensi, profil, jadwal tersedia).
+- `frontend/js/psychologist-detail.js` — **baru**: ambil `?id=`, render profil & jadwal, tombol reservasi.
+- `frontend/js/psychologists.js` — kartu daftar kini menampilkan tombol **"Lihat Profil"** (ke `psychologist-detail.html?id=...`) + "Lihat Jadwal".
+
+### Verifikasi (aktual)
+- `GET /psychologists/1` → 200: nama, email, telepon, `licenseNo=PSI-001`, bio, 4 area layanan, 3 jadwal available.
+- `GET /psychologists/999` → 404 `Psikolog tidak ditemukan.`
+- Route lama tidak rusak: `GET /psychologists/categories` → 200; `GET /psychologists/1/schedules` → 403 (perilaku existing untuk user).
+- Frontend (mock DOM): judul profil benar, profil render bio + area layanan + tombol "Buat Reservasi", jadwal render slot + "Pilih Slot"; `node --check` lolos.
 
 ---
 
