@@ -38,14 +38,6 @@
           <a href="pages/register.html" class="btn btn-primary btn-sm">Get Started</a>
         </div>
       </div>
-      <nav class="main-nav" aria-label="Navigasi Utama">
-        <ul class="nav-list">
-          <li><a href="#pick-a-card" class="nav-link">How It Works</a></li>
-          <li><a href="#nebula-companion" class="nav-link">Features</a></li>
-          <li><a href="#explore-discover" class="nav-link">Articles</a></li>
-          <li><a href="#about" class="nav-link">About</a></li>
-        </ul>
-      </nav>
     </header>
 
     <main>
@@ -59,7 +51,6 @@
           </p>
           <div class="hero-cta">
             <a href="pages/register.html" class="btn btn-primary btn-lg">Start Here</a>
-            <a href="#explore-discover" class="btn btn-secondary btn-lg">Explore</a>
           </div>
         </div>
       </section>
@@ -132,56 +123,38 @@
         </div>
       </section>
 
-      <section id="explore-discover" class="articles-section">
-        <div class="container">
-          <div class="articles-header">
-            <h2 class="section-heading">Explore &amp; Discover</h2>
-            <p class="section-text">
-              A little knowledge can make a big difference. Explore our latest articles and
-              discover new ways to understand yourself and your mental well-being.
-            </p>
-          </div>
-          <div class="articles-grid" id="artList">
-            <article class="article-card">
-              <a href="pages/articles.html" class="article-card-link">
-                <div class="article-thumb" aria-hidden="true"></div>
-                <div class="article-body">
-                  <h3 class="article-title">01. Why Do I Feel Lost Even When Everything Seems Fine?</h3>
-                  <p class="article-excerpt">
-                    Sometimes, feeling lost isn't about having a bad life. It's about not fully understanding what you need.
-                  </p>
-                  <div class="article-meta"><span>5 min read &middot; 18 Nov 2026</span></div>
-                </div>
-              </a>
-            </article>
-            <article class="article-card">
-              <a href="pages/articles.html" class="article-card-link">
-                <div class="article-thumb" aria-hidden="true"></div>
-                <div class="article-body">
-                  <h3 class="article-title">02. It's Not Laziness, Maybe You're Just Burned Out</h3>
-                  <p class="article-excerpt">
-                    Understanding the difference between losing motivation, feeling exhausted, and experiencing academic burnout.
-                  </p>
-                  <div class="article-meta"><span>5 min read &middot; 18 Nov 2026</span></div>
-                </div>
-              </a>
-            </article>
-            <article class="article-card">
-              <a href="pages/articles.html" class="article-card-link">
-                <div class="article-thumb" aria-hidden="true"></div>
-                <div class="article-body">
-                  <h3 class="article-title">03. You Don't Have to Have It All Figured Out</h3>
-                  <p class="article-excerpt">
-                    A gentle reminder that growing takes time, and it's okay to take life one step at a time.
-                  </p>
-                  <div class="article-meta"><span>5 min read &middot; 18 Nov 2026</span></div>
-                </div>
-              </a>
-            </article>
-          </div>
-        </div>
-      </section>
     </main>
   </div>
+
+  <script>
+    (function () {
+      var quotes = [
+        '"Pelan-pelan saja. Kamu tidak harus menyelesaikan semuanya hari ini untuk tetap berarti."',
+        '"Kamu sudah sejauh ini, dan itu bukan hal kecil."',
+        '"Merasa tidak baik-baik saja itu manusiawi. Beri dirimu waktu."',
+        '"Diri yang paling lembut adalah yang bisa menerima ketidaksempurnaan."',
+        '"Istirahat bukan tanda lemah, melainkan cara bijak untuk terus melangkah."',
+        '"Hari ini boleh berat. Kamu tetap berhak untuk sedikit demi sedikit."',
+        '"Jangan bandingkan bab awalmu dengan bab orang lain."',
+        '"Setiap langkah kecil hari ini adalah kemajuan yang nyata."',
+        '"Kamu tidak harus selalu kuat. Kamu hanya perlu bertahan."',
+        '"Suara yang paling perlu kamu dengar adalah suaramu sendiri."'
+      ];
+      var toggle = document.getElementById('toggle-card-flip');
+      var textEl = document.querySelector('.card-quote-text');
+      var last = -1;
+      if (toggle && textEl) {
+        toggle.addEventListener('change', function () {
+          if (!toggle.checked) return;
+          var idx;
+          do {
+            idx = Math.floor(Math.random() * quotes.length);
+          } while (quotes.length > 1 && idx === last);
+          last = idx;
+          textEl.textContent = quotes[idx];
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
