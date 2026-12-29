@@ -17,6 +17,7 @@ const allowedOrigins = [
   'http://localhost:8080',
   'http://127.0.0.1:8080',
   'http://localhost:5500',
+  'https://web-psychology-mindspace.24552011020.workers.dev/',
 ].filter(Boolean);
 
 app.use(cors({
