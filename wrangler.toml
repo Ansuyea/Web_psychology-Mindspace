@@ -1,3 +1,5 @@
 name = "mindspace-frontend"
 compatibility_date = "2024-11-01"
-previews = {}
+
+[assets]
+directory = "."
