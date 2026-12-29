@@ -1,5 +1,4 @@
-const API_URL = 'http://localhost:5000/api';
-
+const API_URL = 'https://webpsychology-mindspace-production.up.railway.app/api';
 function getToken() {
   return localStorage.getItem('mindspace_token') || '';
 }
