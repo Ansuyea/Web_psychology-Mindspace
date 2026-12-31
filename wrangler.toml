@@ -1,5 +1,6 @@
-name = "mindspace-frontend"
+name = "web-psychology-mindspace"
 compatibility_date = "2024-11-01"
+workers_dev = true
 
 [assets]
-directory = "."
+directory = "./frontend"
